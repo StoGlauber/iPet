@@ -1,20 +1,19 @@
 package com.ipet.ipet.model;
 
 public class Animal {
-    private String nome; //c1
-    private int idAnimal; //c2
+    private String nome;  //c1
+    private int idAnimal;  //c2
     private int idade;  //c3
-    private String especie;  //c4
+    private Especie especie;  //c4
     private String raca;  //c5
     private int idDoador;  //c6
     private String porte;  //c7
     private String sexo;  //c8
     private String descricao;  //c9
-    private String status;  //c10
-    private String foto;  //c11
+    private StatusAnimal status;
+    private String foto;
 
-
-    public Animal(String nome, int idade, String especie, String raca, int idDoador, String porte, String sexo, String descricao, String status, String foto){
+    public Animal(String nome, int idade, Especie especie, String raca, int idDoador, String porte, String sexo, String descricao, StatusAnimal status, String foto){
         this.nome = nome;
         this.idade = idade;
         this.especie = especie;
@@ -39,7 +38,7 @@ public class Animal {
         return idade;
     }
 
-    public String getEspecie() {
+    public Especie getEspecie() {
         return especie;
     }
 
@@ -63,7 +62,7 @@ public class Animal {
         return descricao;
     }
 
-    public String getStatus() {
+    public StatusAnimal getStatus() {
         return status;
     }
 
@@ -83,7 +82,7 @@ public class Animal {
         this.idade = idade;
     }
 
-    public void setEspecie(String especie) {
+    public void setEspecie(Especie especie) {
         this.especie = especie;
     }
 
@@ -107,12 +106,13 @@ public class Animal {
         this.descricao = descricao;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(StatusAnimal status) {
         this.status = status;
     }
 
     public void setFoto(String foto) {
         this.foto = foto;
     }
+
 
 }
