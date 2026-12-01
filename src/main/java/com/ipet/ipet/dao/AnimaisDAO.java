@@ -1,7 +1,10 @@
 package com.ipet.ipet.dao;
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Iterator;
 import com.ipet.ipet.model.Animal;
+import com.ipet.ipet.model.StatusAnimal;
+import com.ipet.ipet.model.Especie;
 import com.ipet.ipet.model.Usuario;
 
 public class AnimaisDAO {
@@ -23,9 +26,9 @@ public class AnimaisDAO {
                     int idDoador = Integer.parseInt(campos[5]);
                     String porte = campos[6];
                     String sexo = campos[7];
-                    String status = campos[9];
-                    String foto = campos[10];
-                    String descricao = campos[8];
+                    String status = campos[8];
+                    String foto = campos[9];
+                    String descricao = campos[10];
                 } catch (NumberFormatException | ArrayIndexOutOfBoundsException ex) {
                     System.out.println("Linha " + numeroLinha + "inválida");
                 }
@@ -34,7 +37,7 @@ public class AnimaisDAO {
         return listaAnimais;
     }
 
-    public static void main(String[] args){
+    public void iniciarAnimalCSV(){
         //bloco responsável por conferir se a pasta de persistencia exista
         //e caso não exista, cria a pasta dados e os arquivos usuários.csv e animais.csv
         File dados = new File("dados");
@@ -46,16 +49,6 @@ public class AnimaisDAO {
             dados.mkdir();
         }
         try {
-            if (usuariosCSV.createNewFile()){
-                System.out.println("Usuários criado em: " + usuariosCSV.getPath());
-            } else {
-                System.out.println("o arquivo usuarios já existe");
-            }
-        } catch (IOException ex) {
-            System.out.println("Erro em usuarios" + ex.getMessage());
-        }
-
-        try {
             if (animaisCSV.createNewFile()) {
                 System.out.println("Arquivo criado em " + animaisCSV.getPath());
             } else {
@@ -64,9 +57,26 @@ public class AnimaisDAO {
         } catch (IOException ex) {
             System.out.println("Erro em animais: " + ex.getMessage());
         }
-
-
     }
+
+    public static void salvar(ArrayList<Animal> listaAnimal, File arquivo) throws IOException {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter((arquivo)))) {
+            for (Animal a : listaAnimal) {
+                bw.write(a.getNome() + ";" + a.getIdAnimal() + ";" + a.getIdade() + ";" + a.getEspecie().name() + ";" + a.getRaca() + ";" + a.getIdDoador() + ";" + a.getPorte() + ";" + a.getSexo() + ";" + a.getStatus().name() + ";" + a.getFoto() + ";" + a.getDescricao());
+                bw.newLine();
+            }
+        }
+    }
+
+    public static void main(String[] args) throws IOException{
+        Animal teste = new Animal("garoa", 2, 1, Especie.GATO, "pelado",2, "Grande", "masculino", "gente boa dms", StatusAnimal.DISPONIVEL, "foto");
+        ArrayList<Animal> animais = new ArrayList<>();
+        animais.add(teste);
+        File arquivo = new File("dados" + File.separator + "animais.csv");
+        salvar(animais, arquivo);
+    }
+
+
 
 
 }

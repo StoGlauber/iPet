@@ -13,7 +13,7 @@ public class Animal {
     private StatusAnimal status;
     private String foto;
 
-    public Animal(String nome, int idade, Especie especie, String raca, int idDoador, String porte, String sexo, String descricao, StatusAnimal status, String foto){
+    public Animal(String nome, int idade, int idAnimal, Especie especie, String raca, int idDoador, String porte, String sexo, String descricao, StatusAnimal status, String foto){
         this.nome = nome;
         this.idade = idade;
         this.especie = especie;
