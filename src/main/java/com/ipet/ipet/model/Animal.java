@@ -6,15 +6,15 @@ public class Animal {
     private int idade;  //c3
     private String especie;  //c4
     private String raca;  //c5
-    private String idDoador;  //c6
+    private int idDoador;  //c6
     private String porte;  //c7
     private String sexo;  //c8
     private String descricao;  //c9
-    private String status;
-    private String foto;
+    private String status;  //c10
+    private String foto;  //c11
 
 
-    public Animal(String nome, int idade, String especie, String raca, String idDoador, String porte, String sexo, String descricao, String status, String foto){
+    public Animal(String nome, int idade, String especie, String raca, int idDoador, String porte, String sexo, String descricao, String status, String foto){
         this.nome = nome;
         this.idade = idade;
         this.especie = especie;
@@ -47,7 +47,7 @@ public class Animal {
         return raca;
     }
 
-    public String getIdDoador() {
+    public int getIdDoador() {
         return idDoador;
     }
 
@@ -91,7 +91,7 @@ public class Animal {
         this.raca = raca;
     }
 
-    public void setIdDoador(String idDoador) {
+    public void setIdDoador(int idDoador) {
         this.idDoador = idDoador;
     }
 
@@ -114,6 +114,5 @@ public class Animal {
     public void setFoto(String foto) {
         this.foto = foto;
     }
-
 
 }
