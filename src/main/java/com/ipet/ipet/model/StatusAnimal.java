@@ -1,4 +1,6 @@
 package com.ipet.ipet.model;
 
-public class StatusAnimal {
+public enum StatusAnimal {
+    DISPONIVEL, ADOTADO
+
 }
