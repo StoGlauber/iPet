@@ -69,7 +69,7 @@ public class AnimaisDAO {
     }
 
     public static void main(String[] args) throws IOException{
-        Animal teste = new Animal("garoa", 2, 1, Especie.GATO, "pelado",2, "Grande", "masculino", "gente boa dms", StatusAnimal.DISPONIVEL, "foto");
+        Animal teste = new Animal("garoa", 2, Especie.GATO, "pelado",2, "Grande", "masculino", "gente boa dms", StatusAnimal.DISPONIVEL, "foto");
         ArrayList<Animal> animais = new ArrayList<>();
         animais.add(teste);
         File arquivo = new File("dados" + File.separator + "animais.csv");
