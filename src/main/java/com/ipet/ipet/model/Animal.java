@@ -13,7 +13,7 @@ public class Animal {
     private StatusAnimal status;
     private String foto;
 
-    public Animal(String nome, int idade, int idAnimal, Especie especie, String raca, int idDoador, String porte, String sexo, String descricao, StatusAnimal status, String foto){
+    public Animal(String nome, int idade, Especie especie, String raca, int idDoador, String porte, String sexo, String descricao, StatusAnimal status, String foto){
         this.nome = nome;
         this.idade = idade;
         this.especie = especie;
@@ -113,6 +113,19 @@ public class Animal {
     public void setFoto(String foto) {
         this.foto = foto;
     }
+    @Override
+    public String toString() {
 
+        return "Anima:\n ID: " + idAnimal + "\nStatus: " + status;
+    }
+
+    @Override
+    public boolean equals(Object objeto) {
+        if(!(objeto instanceof Animal)){
+            return false;
+        }
+        Animal outro = (Animal) objeto;
+        return idAnimal == outro.idAnimal;
+    }
 
 }
