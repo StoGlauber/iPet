@@ -1,17 +1,21 @@
 package com.ipet.ipet.dao;
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Optional;
 import java.util.Iterator;
+import java.util.stream.Collectors;
+
 import com.ipet.ipet.model.Animal;
 import com.ipet.ipet.model.StatusAnimal;
 import com.ipet.ipet.model.Especie;
 import com.ipet.ipet.model.Usuario;
 
 public class AnimaisDAO {
+    private static final File ARQUIVO = new File("dados", "animais.csv");
 
-    public static ArrayList<Animal> carregarAnimal(File arquivo) throws IOException {
+    public static ArrayList<Animal> carregarAnimal() throws IOException {
         ArrayList<Animal> listaAnimais = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new FileReader(arquivo))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(ARQUIVO))) {
             String linha;
             int numeroLinha = 0;
             while((linha = br.readLine()) != null){
@@ -33,6 +37,7 @@ public class AnimaisDAO {
                     String foto = campos[9].trim();
                     String descricao = campos[10].trim();
                     Animal animal = new Animal(nome, idAnimal, idade, especie, raca, idDoador, porte, sexo, status, foto, descricao);
+                    listaAnimais.add(animal);
                 } catch (NumberFormatException | ArrayIndexOutOfBoundsException ex) {
                     System.out.println("Linha " + numeroLinha + "inválida");
                 }
@@ -72,6 +77,52 @@ public class AnimaisDAO {
         }
     }
 
+    public String limpar(String texto) {
+        if(texto == null) return "";
+        return texto.replace(";", ",").replace("\r", " ").replace("\n", " ");
+    }
+
+    public void inserir(Animal a) throws IOException {
+        ArrayList<Animal> lista = carregarAnimal();
+        int proximoId = lista.stream().mapToInt(Animal::getIdAnimal).max().orElse(0) + 1;
+        a.setIdAnimal(proximoId);
+        lista.add(a);
+        salvar(lista, ARQUIVO);
+    }
+
+    public void atualizar(Animal atualizando) throws IOException{
+        ArrayList<Animal> lista = carregarAnimal();
+        for(int i = 0; i < lista.size(); i++) {
+            if (lista.get(i).getIdAnimal() == atualizando.getIdAnimal()){
+                lista.set(i, atualizando);
+                break;
+            }
+        }
+        salvar(lista,ARQUIVO);
+    }
+
+    public void remover(int idAnimal) throws IOException{
+        ArrayList<Animal> lista = carregarAnimal();
+        lista.removeIf(a -> a.getIdAnimal() == idAnimal);
+        salvar(lista, ARQUIVO);
+    }
+
+    public ArrayList<Animal> listarTodos() throws IOException {
+        return carregarAnimal();
+    }
+
+    public Optional<Animal> buscarPorId(int idAnimal) throws IOException{
+        return carregarAnimal().stream().filter(a -> a.getIdAnimal() == idAnimal).findFirst();
+    }
+
+    public ArrayList<Animal> listarDisponiveis() throws IOException {
+        return carregarAnimal().stream().filter(Animal::estaDisponivel).collect(Collectors.toCollection(ArrayList::new));
+    }
+
+    public ArrayList<Animal> listarPorDoador(int doadorId) throws IOException {
+        return carregarAnimal().stream().filter(a -> a.getIdDoador() == doadorId).collect(Collectors.toCollection(ArrayList::new));
+    }
+
     public static void main(String[] args) throws IOException{
         iniciarAnimalCSV();
         Animal teste = new Animal("garoa", 2, 1, Especie.GATO, "pelado",2, "Grande", "masculino", StatusAnimal.DISPONIVEL, "foto", "gente boa dms");
@@ -80,7 +131,6 @@ public class AnimaisDAO {
         File arquivo = new File("dados" + File.separator + "animais.csv");
         salvar(animais, arquivo);
     }
-
 
 
 }

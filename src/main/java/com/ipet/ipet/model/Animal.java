@@ -26,6 +26,10 @@ public class Animal {
         this.foto = foto;
     }
 
+    public boolean estaDisponivel(){
+        return status == StatusAnimal.DISPONIVEL;
+    }
+
     public String getNome() {
         return nome;
     }
