@@ -15,6 +15,7 @@ public class Animal {
 
     public Animal(String nome, int idade, int idAnimal, Especie especie, String raca, int idDoador, String porte, String sexo, StatusAnimal status, String foto, String descricao){
         this.nome = nome;
+        this.idAnimal = idAnimal;
         this.idade = idade;
         this.especie = especie;
         this.raca = raca;
