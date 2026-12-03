@@ -1,6 +1,6 @@
 package com.ipet.ipet.model;
 
-public class Usuario {
+public abstract class Usuario {
     private String nome; //coluna 1
     private int id; //coluna 2
     private String cidade;  //coluna 3
@@ -9,7 +9,7 @@ public class Usuario {
     private String senha_hash;  //coluna 6
     private String foto;  //coluna 7
 
-    public Usuario(String nome, String cidade, String estado, String email, String senha_hash, String foto){
+    public Usuario(String nome, String cidade, String estado, String email, String senha_hash, String foto) {
         this.nome = nome;
         this.cidade = cidade;
         this.estado = estado;
@@ -74,24 +74,24 @@ public class Usuario {
         this.foto = foto;
     }
 
+    public abstract String getTipo();
+
     @Override
-    public String toString(){
+    public String toString() {
         return nome + "(" + email + ")";
     }
 
     @Override
     public boolean equals(Object objeto) {
-        if(this == objeto ) {
-            return true;
-        }
-        if (!(objeto instanceof Usuario u)) {
+        if (!(objeto instanceof Usuario) && id == 0) {
             return false;
         }
-        return id == u.id;
+        Usuario outro = (Usuario) objeto;
+        return id == outro.id;
     }
 
     @Override
-    public int hashCode(){
+    public int hashCode() {
         return Integer.hashCode(id);
     }
 

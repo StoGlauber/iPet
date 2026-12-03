@@ -1,5 +1,8 @@
 package com.ipet.ipet.model;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class Interesse {
     private int id;
     private int idAnimal;
@@ -7,6 +10,8 @@ public class Interesse {
     private int idDoador;
     private StatusSolicitacao status;
     private String mensagem;// Opicional para o adotante.
+    private LocalDateTime dataResposta;
+    DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     public Interesse(int idAnimal, int idAdotante, int idDoador, String mensagem) {
         this.idAnimal = idAnimal;
@@ -63,12 +68,12 @@ public class Interesse {
     @Override
     public String toString() {
 
-        return "Solicitação ID: " + id +"\nAnimal de ID" + idAnimal + "\nStatus: " + status;
+        return "Solicitação\n ID: " + id +"\nAnimal de ID" + idAnimal + "\nStatus: " + status;
     }
 
     @Override
     public boolean equals(Object objeto) {
-        if(!(objeto instanceof Interesse)){
+        if(!(objeto instanceof Interesse) && id == 0){
             return false;
         }
         Interesse outro = (Interesse) objeto;
@@ -81,24 +86,27 @@ public class Interesse {
 
     public void aprovar(){
         if(status != StatusSolicitacao.PENDENTE){
-            throw new IllegalStateException("Não é possivel aprovar uma solicitação se ela não entiver pendente");
+            throw new IllegalStateException("Não é possivel aprovar uma solicitação se ela entiver pendente");
         }
         status = StatusSolicitacao.APROVADA;
+        dataResposta.now();
+
     }
 
     public void recusar(){
         if(status != StatusSolicitacao.PENDENTE){
-            throw new IllegalStateException("Não é possivel recusar uma solicitação se ela não entiver pendente");
+            throw new IllegalStateException("Não é possivel recusar uma solicitação se ela entiver pendente");
         }
         status = StatusSolicitacao.RECUSADA;
+        dataResposta.now();
     }
 
     public void cancelar(){
         if(status != StatusSolicitacao.PENDENTE){
-            throw new IllegalStateException("Não é possivel cancelar uma solicitação se ela não entiver pendente");
+            throw new IllegalStateException("Não é possivel cancelar uma solicitação se ela entiver pendente");
         }
         status = StatusSolicitacao.CANCELADA;
+        dataResposta.now();
     }
-
 
 }
