@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.ipet.ipet.controller.LoginController"
+            prefWidth="920.0"
+            prefHeight="665.0">
+
+    <!-- Imagem de fundo -->
+    <ImageView fitWidth="920.0"
+               fitHeight="665.0"
+               preserveRatio="false"
+               AnchorPane.topAnchor="0.0"
+               AnchorPane.bottomAnchor="0.0"
+               AnchorPane.leftAnchor="0.0"
+               AnchorPane.rightAnchor="0.0">
+
+        <image>
+            <Image url="@../imagens/fundo.png"/>
+        </image>
+
+    </ImageView>
+
+    <!-- Área de centralização -->
+    <StackPane AnchorPane.topAnchor="0.0"
+               AnchorPane.bottomAnchor="0.0"
+               AnchorPane.leftAnchor="0.0"
+               AnchorPane.rightAnchor="0.0">
+
+        <!-- Painel de login -->
+        <VBox alignment="CENTER"
+              prefWidth="390.0"
+              prefHeight="500.0"
+              maxWidth="390.0"
+              maxHeight="500.0"
+              spacing="20.0"
+              style="-fx-background-color: rgba(0,0,0,0.88);
+                     -fx-background-radius: 20;">
+
+            <Label text="iPet"
+                   style="-fx-font-size: 42px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #4B8992;"/>
+
+        </VBox>
+
+    </StackPane>
+
+</AnchorPane>
