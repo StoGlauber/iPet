@@ -9,14 +9,16 @@ public abstract class Usuario {
     private String senha_hash;  //coluna 6
     private String foto;  //coluna 7
 
-    public Usuario(String nome, String cidade, String estado, String email, String senha_hash, String foto) {
+    public Usuario(String nome, int id, String cidade, String estado, String email, String senha_hash, String foto) {
         this.nome = nome;
+        this.id = id;
         this.cidade = cidade;
         this.estado = estado;
         this.email = email;
         this.senha_hash = senha_hash;
         this.foto = foto;
     }
+
 
     public String getNome() {
         return nome;
