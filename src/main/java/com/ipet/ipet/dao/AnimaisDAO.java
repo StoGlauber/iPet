@@ -16,19 +16,23 @@ public class AnimaisDAO {
             int numeroLinha = 0;
             while((linha = br.readLine()) != null){
                 numeroLinha ++;
+                if(linha.isBlank()){
+                    continue;
+                }
                 try {
-                    String[] campos = linha.split(";");
-                    String nome = campos[0];
+                    String[] campos = linha.split(";", -1);
+                    String nome = campos[0].trim();
                     int idAnimal = Integer.parseInt(campos[1]);
                     int idade = Integer.parseInt(campos[2]);
-                    String especie = campos[3];
-                    String raca = campos[4];
+                    Especie especie = Especie.valueOf(campos[3]);
+                    String raca = campos[4].trim();
                     int idDoador = Integer.parseInt(campos[5]);
-                    String porte = campos[6];
-                    String sexo = campos[7];
-                    String status = campos[8];
-                    String foto = campos[9];
-                    String descricao = campos[10];
+                    String porte = campos[6].trim();
+                    String sexo = campos[7].trim();
+                    StatusAnimal status = StatusAnimal.valueOf(campos[8]);
+                    String foto = campos[9].trim();
+                    String descricao = campos[10].trim();
+                    Animal animal = new Animal(nome, idAnimal, idade, especie, raca, idDoador, porte, sexo, status, foto, descricao);
                 } catch (NumberFormatException | ArrayIndexOutOfBoundsException ex) {
                     System.out.println("Linha " + numeroLinha + "inválida");
                 }
@@ -37,7 +41,7 @@ public class AnimaisDAO {
         return listaAnimais;
     }
 
-    public void iniciarAnimalCSV(){
+    public static void iniciarAnimalCSV(){
         //bloco responsável por conferir se a pasta de persistencia exista
         //e caso não exista, cria a pasta dados e os arquivos usuários.csv e animais.csv
         File dados = new File("dados");
@@ -59,7 +63,7 @@ public class AnimaisDAO {
         }
     }
 
-    public static void salvar(ArrayList<Animal> listaAnimal, File arquivo) throws IOException {
+    public static void salvar( ArrayList<Animal> listaAnimal, File arquivo) throws IOException {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter((arquivo)))) {
             for (Animal a : listaAnimal) {
                 bw.write(a.getNome() + ";" + a.getIdAnimal() + ";" + a.getIdade() + ";" + a.getEspecie().name() + ";" + a.getRaca() + ";" + a.getIdDoador() + ";" + a.getPorte() + ";" + a.getSexo() + ";" + a.getStatus().name() + ";" + a.getFoto() + ";" + a.getDescricao());
@@ -69,13 +73,13 @@ public class AnimaisDAO {
     }
 
     public static void main(String[] args) throws IOException{
-        Animal teste = new Animal("garoa", 2, 1, Especie.GATO, "pelado",2, "Grande", "masculino", "gente boa dms", StatusAnimal.DISPONIVEL, "foto");
+        iniciarAnimalCSV();
+        Animal teste = new Animal("garoa", 2, 1, Especie.GATO, "pelado",2, "Grande", "masculino", StatusAnimal.DISPONIVEL, "foto", "gente boa dms");
         ArrayList<Animal> animais = new ArrayList<>();
         animais.add(teste);
         File arquivo = new File("dados" + File.separator + "animais.csv");
         salvar(animais, arquivo);
     }
-
 
 
 
