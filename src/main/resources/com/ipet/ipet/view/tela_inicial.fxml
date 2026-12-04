@@ -14,11 +14,10 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Arc?>
 <?import javafx.scene.shape.Circle?>
-<?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="TelaPrincipal" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1000.0" prefWidth="900.0" style="-fx-background-color: #DEDEDE;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ipet.ipet.controller.HomeController">
+<BorderPane fx:id="TelaPrincipal" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="646.0" prefWidth="900.0" style="-fx-background-color: #DEDEDE;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ipet.ipet.controller.HomeController">
    <top>
       <BorderPane fx:id="BarraSuperior" maxHeight="46.0" minHeight="45.0" prefHeight="45.0" prefWidth="927.0" style="-fx-background-color: #202020;" BorderPane.alignment="CENTER">
          <left>
@@ -68,9 +67,9 @@
       </BorderPane>
    </top>
    <center>
-      <ScrollPane fx:id="ScrollConteudo" fitToWidth="true" hbarPolicy="NEVER" prefHeight="1004.0" prefWidth="900.0" style="-fx-background-color: #DEDEDE; -fx-background: #DEDEDE; -fx-border-color: transparent;" BorderPane.alignment="CENTER">
+      <ScrollPane fx:id="ScrollConteudo" fitToWidth="true" hbarPolicy="NEVER" prefHeight="954.0" prefWidth="900.0" style="-fx-background-color: #DEDEDE; -fx-background: #DEDEDE; -fx-border-color: transparent;" BorderPane.alignment="CENTER">
          <content>
-            <VBox fx:id="ConteudoPrincipal" prefHeight="949.0" prefWidth="895.0" style="-fx-background-color: #DEDEDE; -fx-padding: 11 0 0 0;">
+            <VBox fx:id="ConteudoPrincipal" prefHeight="986.0" prefWidth="882.0" style="-fx-background-color: #DEDEDE; -fx-padding: 11 0 0 0;">
                <children>
                   <StackPane fx:id="ContainerDestaque" maxHeight="320.0" maxWidth="1.7976931348623157E308" minHeight="320.0" prefHeight="320.0" prefWidth="900.0" style="-fx-background-color: #C9C9C9; -fx-background-radius: 16;">
                      <VBox.margin>
@@ -79,34 +78,26 @@
                      <children>
                         <HBox fx:id="AreaCarrossel" alignment="CENTER" maxWidth="1.7976931348623157E308" minHeight="320.0" prefHeight="320.0">
                            <children>
-                              <Pane fx:id="PaneEsquerdo" maxWidth="30.0" minWidth="30.0" prefHeight="320.0" prefWidth="30.0">
-                                 <children>
-                                    <Line endX="8.0" endY="158.0" startX="18.0" startY="148.0" style="-fx-stroke: #252525; -fx-stroke-width: 2.5; -fx-stroke-line-cap: round;" />
-                                    <Line endX="18.0" endY="168.0" startX="8.0" startY="158.0" style="-fx-stroke: #252525; -fx-stroke-width: 2.5; -fx-stroke-line-cap: round;" />
-                                 </children>
-                              </Pane>
-                              <StackPane fx:id="PaneImagemDestaque" alignment="CENTER" minHeight="320.0" minWidth="320.0" prefHeight="320.0" prefWidth="320.0" style="-fx-background-color: #202020; -fx-background-radius: 14;" HBox.hgrow="ALWAYS"><clip>
+                              <Pane fx:id="PaneEsquerdo" maxWidth="30.0" minWidth="30.0" prefHeight="320.0" prefWidth="30.0" />
+                              <StackPane fx:id="PaneImagemDestaque" alignment="CENTER" prefHeight="320.0" prefWidth="1184.0" style="-fx-background-color: #202020; -fx-background-radius: 14;" HBox.hgrow="ALWAYS">
+                                 <clip>
                                  <Rectangle arcHeight="28.0" arcWidth="28.0" height="320.0" width="810.4" />
                               </clip>
 
-                                 <children>
-                                    <ImageView fx:id="ImagemDestaque" fitHeight="320.0" fitWidth="573.0" pickOnBounds="true" preserveRatio="true">
+                                       <children>
+                                    <ImageView fx:id="ImagemDestaque" fitHeight="320.0" fitWidth="542.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
                                           <Image url="@../imagens/beautiful-pet-portrait-small-dog-cat.jpg" />
                                        </image>
                                     </ImageView>
-                                 </children></StackPane>
-                              <Pane fx:id="PaneDireito" maxWidth="30.0" minWidth="30.0" prefHeight="320.0" prefWidth="34.0">
-                                 <children>
-                                    <Line endX="22.0" endY="158.0" startX="12.0" startY="148.0" style="-fx-stroke: #252525; -fx-stroke-width: 2.5; -fx-stroke-line-cap: round;" />
-                                    <Line endX="12.0" endY="168.0" startX="22.0" startY="158.0" style="-fx-stroke: #252525; -fx-stroke-width: 2.5; -fx-stroke-line-cap: round;" />
                                  </children>
-                              </Pane>
+                              </StackPane>
+                              <Pane fx:id="PaneDireito" maxWidth="30.0" minWidth="30.0" prefHeight="320.0" prefWidth="33.0" />
                            </children>
                         </HBox>
                      </children>
                   </StackPane>
-                  <VBox fx:id="SeçãoMaisCarentes" maxWidth="10000.0" prefHeight="299.0" prefWidth="1457.0" spacing="7.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
+                  <VBox fx:id="SeçãoMaisCarentes" maxWidth="10000.0" prefHeight="310.0" prefWidth="895.0" spacing="7.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
                      <children>
                         <Label fx:id="TituloCarentes" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Mais carentes" textFill="#2c3e42" VBox.vgrow="ALWAYS">
                            <font>
@@ -118,9 +109,9 @@
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <ScrollPane fx:id="ScrollMaisCarentes" fitToHeight="true" hbarPolicy="NEVER" maxHeight="235.0" minHeight="192.0" prefHeight="205.0" prefWidth="882.0" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;" vbarPolicy="NEVER">
+                        <ScrollPane fx:id="ScrollMaisCarentes" fitToHeight="true" hbarPolicy="ALWAYS" maxHeight="235.0" minHeight="192.0" prefHeight="213.0" prefWidth="865.0" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;" vbarPolicy="NEVER">
                            <content>
-                              <HBox fx:id="ListaMaisCarentes" alignment="CENTER_LEFT" minHeight="192.0" prefHeight="224.0" prefWidth="1644.0" spacing="12.0">
+                              <HBox fx:id="ListaMaisCarentes" alignment="CENTER_LEFT" minHeight="192.0" prefHeight="205.0" prefWidth="1644.0" spacing="12.0">
                                  <children>
                                     <VBox fx:id="CardAnimal01" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="201.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;"> <clip>
                                        <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0" width="172.0" />
@@ -435,7 +426,7 @@
                         <Insets bottom="5.0" top="5.0" />
                      </VBox.margin>
                   </VBox>
-                  <VBox fx:id="SeçãoMaisPróximosDeVocê" layoutX="10.0" layoutY="352.0" maxWidth="10000.0" prefHeight="295.0" prefWidth="882.0" spacing="7.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
+                  <VBox fx:id="SeçãoMaisPróximosDeVocê" layoutX="10.0" layoutY="352.0" maxWidth="10000.0" prefHeight="307.0" prefWidth="895.0" spacing="7.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
                      <children>
                         <Label fx:id="TituloProximos" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Próximos a você" textFill="#2c3e42" VBox.vgrow="ALWAYS">
                            <font>
@@ -447,9 +438,9 @@
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <ScrollPane fx:id="ScrollProximos" fitToHeight="true" hbarPolicy="NEVER" maxHeight="213.0" minHeight="192.0" prefHeight="213.0" prefWidth="851.0" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;" vbarPolicy="NEVER">
+                        <ScrollPane fx:id="ScrollProximos" fitToHeight="true" hbarPolicy="ALWAYS" maxHeight="219.0" minHeight="192.0" prefHeight="213.0" prefWidth="865.0" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;" vbarPolicy="NEVER">
                            <content>
-                              <HBox fx:id="ListaProximos" alignment="CENTER_LEFT" minHeight="192.0" prefHeight="192.0" prefWidth="1278.0" spacing="12.0">
+                              <HBox fx:id="ListaProximos" alignment="CENTER_LEFT" minHeight="192.0" prefHeight="221.0" prefWidth="1828.0" spacing="12.0">
                                  <children>
                                     <VBox fx:id="CardAnimal06" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;"><clip>
                                        <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0" width="172.0" />
