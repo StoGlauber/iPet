@@ -23,7 +23,7 @@
          <left>
             <ImageView fx:id="Logo" fitHeight="34.0" fitWidth="82.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
                <image>
-                  <Image url="@../../../../../../../../../Downloads/ipet%20foto%20gpt.png" />
+                  <Image url="@../imagens/logo.png" />
                </image>
                <BorderPane.margin>
                   <Insets left="8.0" />
@@ -79,7 +79,17 @@
                                     <Line endX="18.0" endY="168.0" startX="8.0" startY="158.0" style="-fx-stroke: #252525; -fx-stroke-width: 2.5; -fx-stroke-line-cap: round;" />
                                  </children>
                               </Pane>
-                              <Pane fx:id="PaneImagemDestaque" minHeight="320.0" prefHeight="200.0" prefWidth="320.0" style="-fx-background-color: #202020; -fx-background-radius: 14;" HBox.hgrow="ALWAYS" />
+                              <StackPane fx:id="PaneImagemDestaque" alignment="CENTER" minHeight="320.0" minWidth="320.0" prefHeight="320.0" prefWidth="320.0" style="-fx-background-color: #202020; -fx-background-radius: 14;" HBox.hgrow="ALWAYS"><clip>
+                                 <Rectangle arcHeight="28.0" arcWidth="28.0" height="320.0" width="810.4" />
+                              </clip>
+
+                                 <children>
+                                    <ImageView fx:id="ImagemDestaque" fitHeight="320.0" fitWidth="810.4" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../imagens/Sorriso.jpg" />
+                                       </image>
+                                    </ImageView>
+                                 </children></StackPane>
                               <Pane fx:id="PaneDireito" maxWidth="30.0" minWidth="30.0" prefHeight="320.0" prefWidth="30.0">
                                  <children>
                                     <Line endX="22.0" endY="158.0" startX="12.0" startY="148.0" style="-fx-stroke: #252525; -fx-stroke-width: 2.5; -fx-stroke-line-cap: round;" />
@@ -92,12 +102,12 @@
                   </StackPane>
                   <VBox fx:id="SeçãoMaisCarentes" maxWidth="10000.0" spacing="7.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
                      <children>
-                        <Label fx:id="Titulo1" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Mais carentes" textFill="#2c3e42" VBox.vgrow="ALWAYS">
+                        <Label fx:id="TituloCarentes" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Mais carentes" textFill="#2c3e42" VBox.vgrow="ALWAYS">
                            <font>
                               <Font size="21.0" />
                            </font>
                         </Label>
-                        <Label fx:id="Subtitulo2" text="Bichinhos que precisam de mais carinho, cuidado e atenção." textFill="GREY">
+                        <Label fx:id="SubtituloCarentes" text="Bichinhos que precisam de mais carinho, cuidado e atenção." textFill="GREY">
                            <font>
                               <Font size="14.0" />
                            </font>
@@ -106,11 +116,13 @@
                            <content>
                               <HBox fx:id="ListaMaisCarentes" alignment="CENTER_LEFT" minHeight="192.0" prefHeight="192.0" prefWidth="200.0" spacing="12.0">
                                  <children>
-                                    <VBox fx:id="CardAnimal01" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;">
+                                    <VBox fx:id="CardAnimal01" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;"> <clip>
+                                       <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0" width="172.0" />
+                                    </clip>
                                        <children>
                                           <ImageView fx:id="ImagemAnimal01" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../../../../../../../../../Downloads/WhatsApp%20Image%202026-12-04%20at%2011.43.27.jpeg" />
+                                                <Image url="@../imagens/GaroaGX.jpeg" />
                                              </image>
                                           </ImageView>
                                           <VBox fx:id="InformaçõesAnimal01" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
@@ -137,11 +149,13 @@
                                           </VBox>
                                        </children>
                                     </VBox>
-                                    <VBox fx:id="CardAnimal02" layoutX="10.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;">
+                                    <VBox fx:id="CardAnimal02" layoutX="10.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;"><clip>
+                                       <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0" width="172.0" />
+                                    </clip>
                                        <children>
                                           <ImageView fx:id="ImagemAnimal02" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../../../../../../../../../Downloads/garoa%20do%20passado.jpeg" />
+                                                <Image url="@../imagens/garoa%20do%20passado.jpeg" />
                                              </image>
                                           </ImageView>
                                           <VBox fx:id="InformaçõesAnimal02" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
@@ -168,11 +182,13 @@
                                           </VBox>
                                        </children>
                                     </VBox>
-                                    <VBox fx:id="CardAnimal03" layoutX="194.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;">
+                                    <VBox fx:id="CardAnimal03" layoutX="194.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;"><clip>
+                                       <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0" width="172.0" />
+                                    </clip>
                                        <children>
                                           <ImageView fx:id="ImagemAnimal03" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../../../../../../../../../Downloads/cachorro%20homi%20aranha.jpeg" />
+                                                <Image url="@../imagens/cachorro%20homi%20aranha.jpeg" />
                                              </image>
                                           </ImageView>
                                           <VBox fx:id="InformaçõesAnimal03" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
@@ -199,11 +215,13 @@
                                           </VBox>
                                        </children>
                                     </VBox>
-                                    <VBox fx:id="CardAnimal04" layoutX="378.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;">
+                                    <VBox fx:id="CardAnimal04" layoutX="378.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;"><clip>
+                                       <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0" width="172.0" />
+                                    </clip>
                                        <children>
                                           <ImageView fx:id="ImagemAnimal04" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../../../../../../../../../Downloads/habibio.jpeg" />
+                                                <Image url="@../imagens/habibio.jpeg" />
                                              </image>
                                           </ImageView>
                                           <VBox fx:id="InformaçõesAnimal04" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
@@ -230,11 +248,13 @@
                                           </VBox>
                                        </children>
                                     </VBox>
-                                    <VBox fx:id="CardAnimal05" layoutX="562.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;">
+                                    <VBox fx:id="CardAnimal05" layoutX="562.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;"><clip>
+                                       <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0" width="172.0" />
+                                    </clip>
                                        <children>
                                           <ImageView fx:id="ImagemAnimal05" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../../../../../../../../../Downloads/Dirceu.jpeg" />
+                                                <Image url="@../imagens/Dirceu.jpeg" />
                                              </image>
                                           </ImageView>
                                           <VBox fx:id="InformaçõesAnimal05" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
@@ -275,43 +295,45 @@
                   </VBox>
                   <VBox fx:id="SeçãoMaisPróximosDeVocê" layoutX="10.0" layoutY="352.0" maxWidth="10000.0" spacing="7.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
                      <children>
-                        <Label fx:id="TituloProximos" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Mais carentes" textFill="#2c3e42" VBox.vgrow="ALWAYS">
+                        <Label fx:id="TituloProximos" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Próximos a você" textFill="#2c3e42" VBox.vgrow="ALWAYS">
                            <font>
                               <Font size="21.0" />
                            </font>
                         </Label>
-                        <Label fx:id="SubtituloProximos" text="Bichinhos que precisam de mais carinho, cuidado e atenção." textFill="GREY">
+                        <Label fx:id="SubtituloProximos" text="Descubra quem está esperando por um lar na sua região." textFill="GREY">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <ScrollPane fx:id="ScrollMaisCarentes1" fitToHeight="true" hbarPolicy="NEVER" maxHeight="192.0" minHeight="192.0" prefHeight="192.0" prefWidth="200.0" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;" vbarPolicy="NEVER">
+                        <ScrollPane fx:id="ScrollProximos" fitToHeight="true" hbarPolicy="NEVER" maxHeight="192.0" minHeight="192.0" prefHeight="192.0" prefWidth="200.0" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;" vbarPolicy="NEVER">
                            <content>
-                              <HBox fx:id="ListaMaisCarentes1" alignment="CENTER_LEFT" minHeight="192.0" prefHeight="192.0" prefWidth="200.0" spacing="12.0">
+                              <HBox fx:id="ListaProximos" alignment="CENTER_LEFT" minHeight="192.0" prefHeight="192.0" prefWidth="200.0" spacing="12.0">
                                  <children>
-                                    <VBox fx:id="CardAnimal011" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;">
+                                    <VBox fx:id="CardAnimal06" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;"><clip>
+                                       <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0" width="172.0" />
+                                    </clip>
                                        <children>
-                                          <ImageView fx:id="ImagemAnimal011" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
+                                          <ImageView fx:id="ImagemAnimal06" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../../../../../../../../../Downloads/WhatsApp%20Image%202026-12-04%20at%2011.43.27.jpeg" />
+                                                <Image url="@../imagens/peixonauta.jpeg" />
                                              </image>
                                           </ImageView>
-                                          <VBox fx:id="InformaçõesAnimal011" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
+                                          <VBox fx:id="InformaçõesAnimal06" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
                                              <padding>
                                                 <Insets bottom="7.0" left="12.0" right="10.0" top="8.0" />
                                              </padding>
                                              <children>
-                                                <Label fx:id="NomeAnimal011" style="-fx-font-weight: normal;" text="Garoa GX" textFill="#111111">
+                                                <Label fx:id="NomeAnimal06" style="-fx-font-weight: normal;" text="PEIXONAUTA" textFill="#111111">
                                                    <font>
                                                       <Font size="14.0" />
                                                    </font>
                                                 </Label>
-                                                <Label fx:id="DescriçãoAnimal011" style="-fx-font-weight: normal;" text="FUMANO NO CA" textFill="GREY">
+                                                <Label fx:id="DescriçãoAnimal06" style="-fx-font-weight: normal;" text="XIQUE-XIQUE" textFill="GREY">
                                                    <font>
                                                       <Font size="10.0" />
                                                    </font>
                                                 </Label>
-                                                <Label fx:id="IdadeAnimal011" style="-fx-font-weight: normal;" text="IDADE: 5 ANOS" textFill="GREY">
+                                                <Label fx:id="IdadeAnimal06" style="-fx-font-weight: normal;" text="IDADE: 30 ANOS" textFill="GREY">
                                                    <font>
                                                       <Font size="10.0" />
                                                    </font>
@@ -320,29 +342,31 @@
                                           </VBox>
                                        </children>
                                     </VBox>
-                                    <VBox fx:id="CardAnimal021" layoutX="10.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;">
+                                    <VBox fx:id="CardAnimal07" layoutX="10.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;"><clip>
+                                       <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0" width="172.0" />
+                                    </clip>
                                        <children>
-                                          <ImageView fx:id="ImagemAnimal021" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
+                                          <ImageView fx:id="ImagemAnimal07" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../../../../../../../../../Downloads/garoa%20do%20passado.jpeg" />
+                                                <Image url="@../imagens/juninho.jpeg" />
                                              </image>
                                           </ImageView>
-                                          <VBox fx:id="InformaçõesAnimal021" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
+                                          <VBox fx:id="InformaçõesAnimal07" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
                                              <padding>
                                                 <Insets bottom="7.0" left="12.0" right="10.0" top="8.0" />
                                              </padding>
                                              <children>
-                                                <Label fx:id="NomeAnimal021" style="-fx-font-weight: normal;" text="Garoa do Passado" textFill="#111111">
+                                                <Label fx:id="NomeAnimal07" style="-fx-font-weight: normal;" text="JUNINHO RUINDADE PURA" textFill="#111111">
                                                    <font>
                                                       <Font size="14.0" />
                                                    </font>
                                                 </Label>
-                                                <Label fx:id="DescriçãoAnimal021" style="-fx-font-weight: normal;" text="A 2 KM DE VOCÊ" textFill="GREY">
+                                                <Label fx:id="DescriçãoAnimal07" style="-fx-font-weight: normal;" text="LOCALIZA AI" textFill="GREY">
                                                    <font>
                                                       <Font size="10.0" />
                                                    </font>
                                                 </Label>
-                                                <Label fx:id="IdadeAnimal021" style="-fx-font-weight: normal;" text="IDADE: 5 ANOS" textFill="GREY">
+                                                <Label fx:id="IdadeAnimal07" style="-fx-font-weight: normal;" text="IDADE: 5 ANOS" textFill="GREY">
                                                    <font>
                                                       <Font size="10.0" />
                                                    </font>
@@ -351,29 +375,31 @@
                                           </VBox>
                                        </children>
                                     </VBox>
-                                    <VBox fx:id="CardAnimal031" layoutX="194.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;">
+                                    <VBox fx:id="CardAnimal08" layoutX="194.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;"><clip>
+                                       <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0" width="172.0" />
+                                    </clip>
                                        <children>
-                                          <ImageView fx:id="ImagemAnimal031" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
+                                          <ImageView fx:id="ImagemAnimal08" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../../../../../../../../../Downloads/cachorro%20homi%20aranha.jpeg" />
+                                                <Image url="@../imagens/eu%20moro.jpeg" />
                                              </image>
                                           </ImageView>
-                                          <VBox fx:id="InformaçõesAnimal031" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
+                                          <VBox fx:id="InformaçõesAnimal08" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
                                              <padding>
                                                 <Insets bottom="7.0" left="12.0" right="10.0" top="8.0" />
                                              </padding>
                                              <children>
-                                                <Label fx:id="NomeAnimal031" style="-fx-font-weight: normal;" text="AURA + LAURA" textFill="#111111">
+                                                <Label fx:id="NomeAnimal08" style="-fx-font-weight: normal;" text="EU MORO NAS SUAS PAREDES" textFill="#111111">
                                                    <font>
                                                       <Font size="14.0" />
                                                    </font>
                                                 </Label>
-                                                <Label fx:id="DescriçãoAnimal031" style="-fx-font-weight: normal;" text="A 2 KM DE VOCÊ" textFill="GREY">
+                                                <Label fx:id="DescriçãoAnimal08" style="-fx-font-weight: normal;" text="A 2 M DE VOCÊ" textFill="GREY">
                                                    <font>
                                                       <Font size="10.0" />
                                                    </font>
                                                 </Label>
-                                                <Label fx:id="IdadeAnimal031" style="-fx-font-weight: normal;" text="IDADE: 5 ANOS" textFill="GREY">
+                                                <Label fx:id="IdadeAnimal08" style="-fx-font-weight: normal;" text="IDADE: ∞" textFill="GREY">
                                                    <font>
                                                       <Font size="10.0" />
                                                    </font>
@@ -382,29 +408,31 @@
                                           </VBox>
                                        </children>
                                     </VBox>
-                                    <VBox fx:id="CardAnimal041" layoutX="378.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;">
+                                    <VBox fx:id="CardAnimal09" layoutX="378.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;"><clip>
+                                       <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0" width="172.0" />
+                                    </clip>
                                        <children>
-                                          <ImageView fx:id="ImagemAnimal041" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
+                                          <ImageView fx:id="ImagemAnimal09" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../../../../../../../../../Downloads/habibio.jpeg" />
+                                                <Image url="@../imagens/mizera.jpeg" />
                                              </image>
                                           </ImageView>
-                                          <VBox fx:id="InformaçõesAnimal041" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
+                                          <VBox fx:id="InformaçõesAnimal09" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
                                              <padding>
                                                 <Insets bottom="7.0" left="12.0" right="10.0" top="8.0" />
                                              </padding>
                                              <children>
-                                                <Label fx:id="NomeAnimal041" style="-fx-font-weight: normal;" text="Habibio" textFill="#111111">
+                                                <Label fx:id="NomeAnimal09" style="-fx-font-weight: normal;" text="MIZERA" textFill="#111111">
                                                    <font>
                                                       <Font size="14.0" />
                                                    </font>
                                                 </Label>
-                                                <Label fx:id="DescriçãoAnimal041" style="-fx-font-weight: normal;" text="A 2 KM DE VOCÊ" textFill="GREY">
+                                                <Label fx:id="DescriçãoAnimal09" style="-fx-font-weight: normal;" text="A 2 KM DE VOCÊ" textFill="GREY">
                                                    <font>
                                                       <Font size="10.0" />
                                                    </font>
                                                 </Label>
-                                                <Label fx:id="IdadeAnimal041" style="-fx-font-weight: normal;" text="IDADE: 5 ANOS" textFill="GREY">
+                                                <Label fx:id="IdadeAnimal09" style="-fx-font-weight: normal;" text="IDADE: 5 ANOS" textFill="GREY">
                                                    <font>
                                                       <Font size="10.0" />
                                                    </font>
@@ -413,29 +441,31 @@
                                           </VBox>
                                        </children>
                                     </VBox>
-                                    <VBox fx:id="CardAnimal051" layoutX="562.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;">
+                                    <VBox fx:id="CardAnimal10" layoutX="562.0" layoutY="10.0" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14;"><clip>
+                                       <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0" width="172.0" />
+                                    </clip>
                                        <children>
-                                          <ImageView fx:id="ImagemAnimal051" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
+                                          <ImageView fx:id="ImagemAnimal10" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
                                              <image>
-                                                <Image url="@../../../../../../../../../Downloads/Dirceu.jpeg" />
+                                                <Image url="@../imagens/crazy.jpeg" />
                                              </image>
                                           </ImageView>
-                                          <VBox fx:id="InformaçõesAnimal051" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
+                                          <VBox fx:id="InformaçõesAnimal10" alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
                                              <padding>
                                                 <Insets bottom="7.0" left="12.0" right="10.0" top="8.0" />
                                              </padding>
                                              <children>
-                                                <Label fx:id="NomeAnimal051" style="-fx-font-weight: normal;" text="Dirceu Lima " textFill="#111111">
+                                                <Label fx:id="NomeAnimal10" style="-fx-font-weight: normal;" text="CRAZY NEGO" textFill="#111111">
                                                    <font>
                                                       <Font size="14.0" />
                                                    </font>
                                                 </Label>
-                                                <Label fx:id="DescriçãoAnimal051" style="-fx-font-weight: normal;" text="A 2 KM DE VOCÊ" textFill="GREY">
+                                                <Label fx:id="DescriçãoAnimal10" style="-fx-font-weight: normal;" text="A 2 KM DE VOCÊ" textFill="GREY">
                                                    <font>
                                                       <Font size="10.0" />
                                                    </font>
                                                 </Label>
-                                                <Label fx:id="IdadeAnimal051" style="-fx-font-weight: normal;" text="IDADE: MORTO" textFill="GREY">
+                                                <Label fx:id="IdadeAnimal10" style="-fx-font-weight: normal;" text="IDADE: 5 ANOS" textFill="GREY">
                                                    <font>
                                                       <Font size="10.0" />
                                                    </font>
