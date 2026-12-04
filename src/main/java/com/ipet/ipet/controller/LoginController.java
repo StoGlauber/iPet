@@ -1,5 +1,6 @@
 package com.ipet.ipet.controller;
 
+import com.ipet.ipet.Excessões.CampoVazioException;
 import com.ipet.ipet.model.Usuario;
 import com.ipet.ipet.dao.UsuariosDAO;
 import javafx.event.ActionEvent;
@@ -10,6 +11,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.TextField;
 import javafx.scene.control.PasswordField;
 import javafx.stage.Stage;
+import javafx.scene.control.Alert;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -26,22 +28,36 @@ public class LoginController {
     }
 
     @FXML
-    public void entrar(ActionEvent actionEvent) throws IOException {
-        String email = campoEmail.getText();
+    public void entrar(ActionEvent actionEvent) throws IOException, CampoVazioException {
+        String email = campoEmail.getText().trim();
         String senha = campoSenha.getText();
+
+        try {
+            if (senha.isEmpty() || email.isEmpty()){
+                throw new CampoVazioException("Algum campo está vazio");
+            }
+        }catch (CampoVazioException e){
+            Alert alerta = new Alert(Alert.AlertType.WARNING);
+            alerta.setContentText(e.getMessage());
+            alerta.showAndWait();
+            return;
+        }
         Usuario usuario = UsuariosDAO.buscarPorEmail(email);
         if (usuario !=null && usuario.getSenha_hash().equals(senha)) {
             System.out.println("Login realizado com sucesso");
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/com/ipet/ipet/home.fxml")
+                    getClass().getResource("/com/ipet/ipet/view/tela_inicial.fxml")
             );
 
             Parent root = loader.load();
 
             Stage stage = (Stage) campoEmail.getScene().getWindow();
             stage.setScene(new Scene(root));
-        } else {
-            System.out.println("Email ou senha incorretos");
+        }  else {
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setHeaderText(null);
+            alerta.setContentText("E-mail ou senha incorretos.");
+            alerta.showAndWait();
         }
     }
 }
