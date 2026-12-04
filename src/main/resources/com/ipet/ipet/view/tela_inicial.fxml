@@ -18,62 +18,48 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="TelaPrincipal" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-            prefHeight="646.0" prefWidth="900.0" style="-fx-background-color: #DEDEDE;"
-            xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.ipet.ipet.controller.HomeController">
+<BorderPane fx:id="TelaPrincipal" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="646.0" prefWidth="900.0" style="-fx-background-color: #DEDEDE;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ipet.ipet.controller.HomeController">
     <top>
-        <BorderPane fx:id="BarraSuperior" maxHeight="46.0" minHeight="45.0" prefHeight="45.0" prefWidth="927.0"
-                    style="-fx-background-color: #202020;" BorderPane.alignment="CENTER">
+        <BorderPane fx:id="BarraSuperior" maxHeight="46.0" minHeight="45.0" prefHeight="45.0" prefWidth="927.0" style="-fx-background-color: #202020;" BorderPane.alignment="CENTER">
             <left>
-                <ImageView fx:id="Logo" fitHeight="34.0" fitWidth="82.0" pickOnBounds="true" preserveRatio="true"
-                           BorderPane.alignment="CENTER">
+                <ImageView fx:id="Logo" fitHeight="34.0" fitWidth="82.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
                     <image>
-                        <Image url="@../imagens/logo.png"/>
+                        <Image url="@../imagens/logo.png" />
                     </image>
                     <BorderPane.margin>
-                        <Insets left="8.0"/>
+                        <Insets left="8.0" />
                     </BorderPane.margin>
                 </ImageView>
             </left>
             <center>
-                <TextField fx:id="CampoPesquisa" onAction="# " maxWidth="390.0" prefHeight="39.0"
-                           prefWidth="390.0" promptText="Pesquisar"
-                           style="-fx-background-color: #E5E5E5; -fx-background-radius: 22; -fx-border-radius: 22; -fx-border-color: transparent; -fx-prompt-text-fill: #777777; -fx-font-size: 14px;"
-                           BorderPane.alignment="CENTER"/>
+                <TextField fx:id="CampoPesquisa" onAction="#pesquisar" maxWidth="390.0" prefHeight="39.0" prefWidth="390.0" promptText="Pesquisar" style="-fx-background-color: #E5E5E5; -fx-background-radius: 22; -fx-border-radius: 22; -fx-border-color: transparent; -fx-prompt-text-fill: #777777; -fx-font-size: 14px;" BorderPane.alignment="CENTER" />
             </center>
             <right>
-                <HBox fx:id="Icones" prefHeight="100.0" prefWidth="88.0" spacing="16.0"
-                      BorderPane.alignment="CENTER_RIGHT">
+                <HBox fx:id="Icones" prefHeight="100.0" prefWidth="88.0" spacing="16.0" BorderPane.alignment="CENTER_RIGHT">
                     <padding>
-                        <Insets right="18.0"/>
+                        <Insets right="18.0" />
                     </padding>
                     <children>
-                        <Pane fx:id="IconeUsuario" onMouseClicked="# " style="-fx-cursor: hand;"
-                              maxHeight="25.0" maxWidth="25.0" prefHeight="25.0" prefWidth="25.0">
+                        <Pane fx:id="IconeUsuario" onMouseClicked="#abrirPerfil" style="-fx-cursor: hand;" maxHeight="25.0" maxWidth="25.0" prefHeight="25.0" prefWidth="25.0">
                             <children>
-                                <Arc centerX="12.5" centerY="20.0" fill="#1f93ff00" length="180.0" radiusX="7.0"
-                                     radiusY="5.0" stroke="#c87532" strokeType="INSIDE" strokeWidth="1.5"/>
-                                <Circle centerX="12.5" centerY="12.5" fill="#de000000" radius="10.5" stroke="#c87532"
-                                        strokeType="INSIDE" strokeWidth="1.7"/>
-                                <Circle centerX="12.5" centerY="9.5" fill="#1f93ff00" radius="3.5" stroke="#c87532"
-                                        strokeType="INSIDE" strokeWidth="1.5"/>
+                                <Arc centerX="12.5" centerY="20.0" fill="#1f93ff00" length="180.0" radiusX="7.0" radiusY="5.0" stroke="#c87532" strokeType="INSIDE" strokeWidth="1.5" />
+                                <Circle centerX="12.5" centerY="12.5" fill="#de000000" radius="10.5" stroke="#c87532" strokeType="INSIDE" strokeWidth="1.7" />
+                                <Circle centerX="12.5" centerY="9.5" fill="#1f93ff00" radius="3.5" stroke="#c87532" strokeType="INSIDE" strokeWidth="1.5" />
                             </children>
                             <HBox.margin>
-                                <Insets top="10.0"/>
+                                <Insets top="10.0" />
                             </HBox.margin>
                         </Pane>
-                        <Button fx:id="BotaoMenu" mnemonicParsing="false" onAction="# "
-                                style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+                        <Button fx:id="BotaoMenu" mnemonicParsing="false" onAction="#abrirMenu" style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
                             <graphic>
                                 <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                                     <image>
-                                        <Image url="@../imagens/menu_24dp_AD6B39_FILL0_wght400_GRAD0_opsz24.png"/>
+                                        <Image url="@../imagens/menu_24dp_AD6B39_FILL0_wght400_GRAD0_opsz24.png" />
                                     </image>
                                 </ImageView>
                             </graphic>
                             <HBox.margin>
-                                <Insets top="10.0"/>
+                                <Insets top="10.0" />
                             </HBox.margin>
                         </Button>
                     </children>
@@ -82,72 +68,50 @@
         </BorderPane>
     </top>
     <center>
-        <ScrollPane fx:id="ScrollConteudo" fitToWidth="true" hbarPolicy="NEVER" prefHeight="954.0" prefWidth="900.0"
-                    style="-fx-background-color: #DEDEDE; -fx-background: #DEDEDE; -fx-border-color: transparent;"
-                    BorderPane.alignment="CENTER">
+        <ScrollPane fx:id="ScrollConteudo" fitToWidth="true" hbarPolicy="NEVER" prefHeight="954.0" prefWidth="900.0" style="-fx-background-color: #DEDEDE; -fx-background: #DEDEDE; -fx-border-color: transparent;" BorderPane.alignment="CENTER">
             <content>
-                <VBox fx:id="ConteudoPrincipal" prefHeight="-1.0" prefWidth="882.0"
-                      style="-fx-background-color: #DEDEDE; -fx-padding: 11 0 12 0;">
+                <VBox fx:id="ConteudoPrincipal" prefHeight="-1.0" prefWidth="882.0" style="-fx-background-color: #DEDEDE; -fx-padding: 11 0 12 0;">
                     <children>
-                        <StackPane fx:id="ContainerDestaque" maxHeight="320.0" maxWidth="1.7976931348623157E308"
-                                   minHeight="320.0" prefHeight="320.0" prefWidth="900.0"
-                                   style="-fx-background-color: #C9C9C9; -fx-background-radius: 16;">
+                        <StackPane fx:id="ContainerDestaque" maxHeight="320.0" maxWidth="1.7976931348623157E308" minHeight="320.0" prefHeight="320.0" prefWidth="900.0" style="-fx-background-color: #C9C9C9; -fx-background-radius: 16;">
                             <VBox.margin>
-                                <Insets bottom="5.0" left="12.0" right="12.0"/>
+                                <Insets bottom="5.0" left="12.0" right="12.0" />
                             </VBox.margin>
                             <children>
-                                <HBox fx:id="AreaCarrossel" alignment="CENTER" maxWidth="1.7976931348623157E308"
-                                      minHeight="320.0" prefHeight="320.0">
+                                <HBox fx:id="AreaCarrossel" alignment="CENTER" maxWidth="1.7976931348623157E308" minHeight="320.0" prefHeight="320.0">
                                     <children>
-                                        <Pane fx:id="PaneEsquerdo" maxWidth="30.0" minWidth="30.0" prefHeight="320.0"
-                                              prefWidth="30.0"/>
-                                        <StackPane fx:id="PaneImagemDestaque" alignment="CENTER" prefHeight="320.0"
-                                                   prefWidth="1184.0"
-                                                   style="-fx-background-color: #202020; -fx-background-radius: 14;"
-                                                   HBox.hgrow="ALWAYS">
+                                        <Pane fx:id="PaneEsquerdo" maxWidth="30.0" minWidth="30.0" prefHeight="320.0" prefWidth="30.0" />
+                                        <StackPane fx:id="PaneImagemDestaque" alignment="CENTER" prefHeight="320.0" prefWidth="1184.0" style="-fx-background-color: #202020; -fx-background-radius: 14;" HBox.hgrow="ALWAYS">
                                             <clip>
-                                                <Rectangle arcHeight="28.0" arcWidth="28.0" height="320.0"
-                                                           width="810.4"/>
+                                                <Rectangle arcHeight="28.0" arcWidth="28.0" height="320.0" width="810.4" />
                                             </clip>
                                             <children>
-                                                <ImageView fx:id="ImagemDestaque" fitHeight="320.0" fitWidth="542.0"
-                                                           pickOnBounds="true" preserveRatio="true">
+                                                <ImageView fx:id="ImagemDestaque" fitHeight="320.0" fitWidth="542.0" pickOnBounds="true" preserveRatio="true">
                                                     <image>
-                                                        <Image url="@../imagens/beautiful-pet-portrait-small-dog-cat.jpg"/>
+                                                        <Image url="@../imagens/beautiful-pet-portrait-small-dog-cat.jpg" />
                                                     </image>
                                                 </ImageView>
                                             </children>
                                         </StackPane>
-                                        <Pane fx:id="PaneDireito" maxWidth="30.0" minWidth="30.0" prefHeight="320.0"
-                                              prefWidth="33.0"/>
+                                        <Pane fx:id="PaneDireito" maxWidth="30.0" minWidth="30.0" prefHeight="320.0" prefWidth="33.0" />
                                     </children>
                                 </HBox>
                             </children>
                         </StackPane>
-                        <VBox fx:id="SeçãoMaisPróximosDeVocê" maxWidth="10000.0" prefHeight="307.0" prefWidth="895.0"
-                              spacing="7.0"
-                              style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
+                        <VBox fx:id="SeçãoMaisPróximosDeVocê" maxWidth="10000.0" prefHeight="307.0" prefWidth="895.0" spacing="7.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
                             <children>
-                                <Label fx:id="TituloProximos"
-                                       style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;"
-                                       text="Próximos a você" textFill="#2c3e42" VBox.vgrow="ALWAYS">
+                                <Label fx:id="TituloProximos" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Próximos a você" textFill="#2c3e42" VBox.vgrow="ALWAYS">
                                     <font>
-                                        <Font size="21.0"/>
+                                        <Font size="21.0" />
                                     </font>
                                 </Label>
-                                <Label fx:id="SubtituloProximos"
-                                       text="Descubra quem está esperando por um lar na sua região." textFill="GREY">
+                                <Label fx:id="SubtituloProximos" text="Descubra quem está esperando por um lar na sua região." textFill="GREY">
                                     <font>
-                                        <Font size="14.0"/>
+                                        <Font size="14.0" />
                                     </font>
                                 </Label>
-                                <ScrollPane fx:id="ScrollProximos" fitToHeight="true" hbarPolicy="ALWAYS"
-                                            maxHeight="219.0" minHeight="192.0" prefHeight="213.0" prefWidth="865.0"
-                                            style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;"
-                                            vbarPolicy="NEVER">
+                                <ScrollPane fx:id="ScrollProximos" fitToHeight="true" hbarPolicy="ALWAYS" maxHeight="219.0" minHeight="192.0" prefHeight="213.0" prefWidth="865.0" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;" vbarPolicy="NEVER">
                                     <content>
-                                        <HBox fx:id="ListaProximos" alignment="CENTER_LEFT" minHeight="192.0"
-                                              prefHeight="221.0" prefWidth="-1.0" spacing="12.0">
+                                        <HBox fx:id="ListaProximos" alignment="CENTER_LEFT" minHeight="192.0" prefHeight="221.0" prefWidth="-1.0" spacing="12.0">
                                             <children>
                                             </children>
                                         </HBox>
@@ -155,79 +119,29 @@
                                 </ScrollPane>
                             </children>
                             <VBox.margin>
-                                <Insets bottom="5.0" top="5.0"/>
+                                <Insets bottom="5.0" top="5.0" />
                             </VBox.margin>
                         </VBox>
-                        <VBox fx:id="AnimaisDisponiveis" maxWidth="10000.0" prefHeight="-1.0" prefWidth="895.0"
-                              spacing="7.0"
-                              style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
+                        <VBox fx:id="AnimaisDisponiveis" maxWidth="10000.0" prefHeight="-1.0" prefWidth="895.0" spacing="7.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
                             <children>
-                                <Label fx:id="TituloAnimaisDisponiveis"
-                                       style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;"
-                                       text="Animais disponíveis" textFill="#2c3e42">
+                                <Label fx:id="TituloAnimaisDisponiveis" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Animais disponíveis" textFill="#2c3e42">
                                     <font>
-                                        <Font size="21.0"/>
+                                        <Font size="21.0" />
                                     </font>
                                 </Label>
-                                <Label fx:id="SubtituloAnimaisDisponiveis"
-                                       text="Todos os bichinhos que estão esperando por um lar." textFill="GREY">
+                                <Label fx:id="SubtituloAnimaisDisponiveis" text="Todos os bichinhos que estão esperando por um lar." textFill="GREY">
                                     <font>
-                                        <Font size="14.0"/>
+                                        <Font size="14.0" />
                                     </font>
                                 </Label>
-                                <FlowPane fx:id="ListaAnimaisDisponiveis" hgap="12.0" prefWrapLength="865.0"
-                                          vgap="12.0">
+                                <FlowPane fx:id="ListaAnimaisDisponiveis" hgap="12.0" prefWrapLength="865.0" vgap="12.0">
                                     <padding>
-                                        <Insets top="6.0"/>
+                                        <Insets top="6.0" />
                                     </padding>
-                                    <children>
-                                        <VBox maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0"
-                                              prefWidth="172.0"
-                                              style="-fx-background-color: #E0E0E0; -fx-background-radius: 14; -fx-cursor: hand;">
-                                            <clip>
-                                                <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0"
-                                                           width="172.0"/>
-                                            </clip>
-                                            <children>
-                                                <ImageView fitHeight="126.0" fitWidth="172.0" pickOnBounds="true">
-                                                    <image>
-                                                        <Image url="@../imagens/GaroaGX.jpeg"/>
-                                                    </image>
-                                                </ImageView>
-                                                <VBox alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0"
-                                                      prefWidth="172.0" spacing="2.0"
-                                                      style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
-                                                    <padding>
-                                                        <Insets bottom="7.0" left="12.0" right="10.0" top="8.0"/>
-                                                    </padding>
-                                                    <children>
-                                                        <Label style="-fx-font-weight: normal;" text="Bicho de Teste"
-                                                               textFill="#111111">
-                                                            <font>
-                                                                <Font size="14.0"/>
-                                                            </font>
-                                                        </Label>
-                                                        <Label style="-fx-font-weight: normal;" text="GATO • PEQUENO"
-                                                               textFill="GREY">
-                                                            <font>
-                                                                <Font size="10.0"/>
-                                                            </font>
-                                                        </Label>
-                                                        <Label style="-fx-font-weight: normal;" text="IDADE: 2 ANOS"
-                                                               textFill="GREY">
-                                                            <font>
-                                                                <Font size="10.0"/>
-                                                            </font>
-                                                        </Label>
-                                                    </children>
-                                                </VBox>
-                                            </children>
-                                        </VBox>
-                                    </children>
                                 </FlowPane>
                             </children>
                             <VBox.margin>
-                                <Insets bottom="5.0" top="5.0"/>
+                                <Insets bottom="5.0" top="5.0" />
                             </VBox.margin>
                         </VBox>
                     </children>
