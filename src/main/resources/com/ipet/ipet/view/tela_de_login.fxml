@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="665.0" prefWidth="920.0" style="-fx-background-image: url('iPet\src\main\resources\com\ipet\ipet\imagens\fundo.png');" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ipet.ipet.controller.LoginController">
+<AnchorPane prefHeight="665.0" prefWidth="920.0" style="-fx-background-image: url('../imagens/fundo.png'); -fx-background-size: cover; -fx-background-position: center; -fx-background-repeat: no-repeat;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ipet.ipet.controller.LoginController">
 
-    <!-- Imagem de fundo -->
-    <ImageView fitHeight="665.0" fitWidth="920.0" preserveRatio="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
 
-        <image>
-            <Image url="@../imagens/fundo.png" />
-        </image>
-
+    <ImageView fx:id="fundo" fitHeight="665.0" fitWidth="920.0" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+        <image><Image url="@../imagens/fundo.png" /></image>
     </ImageView>
 
-    <!-- Área de centralização -->
-    <StackPane layoutX="-3.0" layoutY="52.0" prefHeight="663.0" prefWidth="839.0" AnchorPane.bottomAnchor="2.0" AnchorPane.leftAnchor="-3.0" AnchorPane.rightAnchor="-3.0" AnchorPane.topAnchor="0.0">
+    <StackPane AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
 
-        <!-- Painel de login -->
         <VBox alignment="CENTER" maxHeight="400.0" maxWidth="350.0" prefHeight="359.0" prefWidth="330.0" spacing="20.0" style="-fx-background-color: rgba(0,0,0,0.80); -fx-background-radius: 30;">
          <children>
             <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
@@ -57,7 +57,7 @@
                         <Insets left="8.0" />
                      </HBox.margin>
                   </Button>
-                  <Button fx:id="botaoEntrar" mnemonicParsing="false" onAction="#entrar" prefHeight="35.0" prefWidth="88.0" style="-fx-background-radius: 20; -fx-background-color: rgba(173, 107, 57, 1);" text="Entrar" textFill="#000000ac">
+                  <Button fx:id="botaoEntrar" mnemonicParsing="false" onAction="#entrar" prefHeight="42.0" prefWidth="96.0" style="-fx-background-radius: 20; -fx-background-color: rgba(173, 107, 57, 1);" text="Entrar" textFill="#000000ac">
                      <font>
                         <Font name="Yu Gothic Bold" size="18.0" />
                      </font>
