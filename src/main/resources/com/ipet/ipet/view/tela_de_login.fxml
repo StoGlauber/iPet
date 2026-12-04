@@ -15,13 +15,13 @@
 <AnchorPane prefHeight="665.0" prefWidth="920.0" style="-fx-background-image: url('../imagens/fundo.png'); -fx-background-size: cover; -fx-background-position: center; -fx-background-repeat: no-repeat;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ipet.ipet.controller.LoginController">
 
 
-    <ImageView fx:id="fundo" fitHeight="665.0" fitWidth="920.0" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
-        <image><Image url="@../imagens/fundo.png" /></image>
-    </ImageView>
+   <ImageView fx:id="fundo" fitHeight="665.0" fitWidth="920.0" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+      <image><Image url="@../imagens/fundo.png" /></image>
+   </ImageView>
 
-    <StackPane AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+   <StackPane AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
 
-        <VBox alignment="CENTER" maxHeight="400.0" maxWidth="350.0" prefHeight="359.0" prefWidth="330.0" spacing="20.0" style="-fx-background-color: rgba(0,0,0,0.80); -fx-background-radius: 30;">
+      <VBox alignment="CENTER" maxHeight="400.0" maxWidth="350.0" prefHeight="359.0" prefWidth="330.0" spacing="20.0" style="-fx-background-color: rgba(0,0,0,0.80); -fx-background-radius: 30;">
          <children>
             <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -71,8 +71,8 @@
                </children>
             </HBox>
          </children>
-        </VBox>
+      </VBox>
 
-    </StackPane>
+   </StackPane>
 
 </AnchorPane>

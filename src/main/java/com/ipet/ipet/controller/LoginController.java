@@ -8,63 +8,62 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.TextField;
-import javafx.scene.control.PasswordField;
-import javafx.stage.Stage;
 import javafx.scene.control.Alert;
-
 import javafx.scene.control.Button;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+
 import java.io.IOException;
-import java.util.ArrayList;
 
 public class LoginController {
+
     @FXML
     private TextField campoEmail;
     @FXML
     private PasswordField campoSenha;
-
+    @FXML
+    private Button botaoCadastrar;
 
     @FXML
-    public void entrar(ActionEvent actionEvent) throws IOException, CampoVazioException {
+    public void entrar(ActionEvent actionEvent) throws IOException {
         String email = campoEmail.getText().trim();
         String senha = campoSenha.getText();
 
         try {
-            if (senha.isEmpty() || email.isEmpty()){
+            if (email.isEmpty() || senha.isEmpty()) {
                 throw new CampoVazioException("Algum campo está vazio");
             }
-        }catch (CampoVazioException e){
+        } catch (CampoVazioException e) {
             Alert alerta = new Alert(Alert.AlertType.WARNING);
             alerta.setContentText(e.getMessage());
             alerta.showAndWait();
             return;
         }
+
         Usuario usuario = UsuariosDAO.buscarPorEmail(email);
-        if (usuario !=null && usuario.getSenha_hash().equals(senha)) {
+
+        if (usuario != null && usuario.getSenha_hash().equals(senha)) {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/ipet/ipet/view/tela_inicial.fxml")
             );
-
             Parent root = loader.load();
-
             Stage stage = (Stage) campoEmail.getScene().getWindow();
             stage.setScene(new Scene(root));
-        }  else {
+        } else {
             Alert alerta = new Alert(Alert.AlertType.ERROR);
             alerta.setHeaderText(null);
             alerta.setContentText("E-mail ou senha incorretos.");
             alerta.showAndWait();
         }
-
-
-    }
-
-    @FXML private Button botaoCadastrar;
+    } // fim do entrar()
 
     @FXML
     private void abrirCadastro() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ipet/ipet/view/cadastrar_usuario.fxml"));
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/ipet/ipet/view/cadastrar_usuario.fxml")
+            );
             Parent raiz = loader.load();
             botaoCadastrar.getScene().setRoot(raiz);
         } catch (IOException e) {
