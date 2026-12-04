@@ -114,7 +114,7 @@ public class UsuariosDAO {
         return carregarUsuario().stream().filter(a -> a.getId() == id).findFirst();
     }
 
-    public Usuario buscarPorEmail(String email) throws IOException{
+    public static Usuario buscarPorEmail(String email) throws IOException{
         for (Usuario usuario : carregarUsuario()) {
             if (usuario.getEmail().equals(email)) {
                 return usuario;
