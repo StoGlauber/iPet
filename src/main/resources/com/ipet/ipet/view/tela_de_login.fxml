@@ -44,7 +44,7 @@
                   <Insets top="20.0" />
                </VBox.margin>
             </TextField>
-            <TextField alignment="TOP_LEFT" maxHeight="40.0" maxWidth="250.0" opacity="0.8" prefHeight="40.0" prefWidth="291.0" promptText="Senha" style="-fx-background-radius: 20; -fx-background-color: rgba(225, 225, 225, 1);">
+            <PasswordField fx:id="campoSenha" alignment="TOP_LEFT" maxHeight="40.0" maxWidth="250.0" opacity="0.8" prefHeight="40.0" prefWidth="291.0" promptText="Senha" style="-fx-background-radius: 20; -fx-background-color: rgba(225, 225, 225, 1);">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>
