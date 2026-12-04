@@ -19,12 +19,22 @@
       </ImageView>
       <VBox layoutX="188.0" layoutY="104.0" prefHeight="239.0" prefWidth="224.0" spacing="7.0">
          <children>
-            <TextField prefHeight="25.0" prefWidth="156.0" promptText="Nome" />
-            <TextField prefHeight="25.0" prefWidth="255.0" promptText="E-mail" />
-            <PasswordField prefHeight="25.0" prefWidth="255.0" promptText="Senha" />
-            <PasswordField prefHeight="25.0" prefWidth="255.0" promptText="Confirmar senha" />
-            <ChoiceBox prefHeight="25.0" prefWidth="255.0" />
-            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="255.0" style="-fx-background-color: #AD6B39;" text="Realizar cadastro" textFill="WHITE" />
+            <TextField fx:id="campoNome" promptText="Nome" />
+            <TextField fx:id="campoEmail" prefHeight="25.0" prefWidth="255.0" promptText="E-mail" />
+            <PasswordField fx:id="campoSenha" prefHeight="25.0" prefWidth="255.0" promptText="Senha" />
+            <PasswordField fx:id="campoConfirmarSenha" prefHeight="25.0" prefWidth="255.0" promptText="Confirmar senha" />
+            <TextField fx:id="campoCidade" prefHeight="25.0" prefWidth="156.0" promptText="Cidade" />
+            <TextField fx:id="campoEstado" prefHeight="25.0" prefWidth="156.0" promptText="Estado" />
+            <ComboBox fx:id="campoTipoUsuario" prefHeight="25.0" prefWidth="310.0" promptText="Tipo de usuário">
+               <items>
+                  <FXCollections fx:factory="observableArrayList">
+                     <String fx:value="Cachorro" />
+                     <String fx:value="Gato" />
+                     <String fx:value="Ave" />
+                  </FXCollections>
+               </items>
+            </ComboBox>
+            <Button fx:id="realizarCadastro" mnemonicParsing="false" prefHeight="25.0" prefWidth="255.0" style="-fx-background-color: #AD6B39;" text="Realizar cadastro" textFill="WHITE" />
          </children>
       </VBox>
    </children>
