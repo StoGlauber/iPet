@@ -6,6 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
+
 <AnchorPane prefHeight="480.0" prefWidth="700.0" style="-fx-background-color: #1E1E1E;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ipet.ipet.controller.CadastroController">
    <children>
       <ImageView fitHeight="47.0" fitWidth="134.0" layoutX="283.0" layoutY="20.0">
@@ -51,5 +52,15 @@
             <Button fx:id="btnCadastrar" maxWidth="Infinity" mnemonicParsing="false" prefHeight="30.0" style="-fx-background-color: #AD6B39; -fx-cursor: hand;" text="Realizar cadastro" textFill="WHITE" />
          </children>
       </VBox>
+      <Button fx:id="btnVoltar" layoutX="23.0" layoutY="20.0" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+         <graphic>
+            <ImageView fitHeight="20.0" fitWidth="27.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../imagens/arrow_back_ios_24dp_AD6B39_FILL0_wght400_GRAD0_opsz24.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+
    </children>
 </AnchorPane>
