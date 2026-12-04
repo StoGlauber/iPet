@@ -114,6 +114,16 @@ public class UsuariosDAO {
         return carregarUsuario().stream().filter(a -> a.getId() == id).findFirst();
     }
 
+    public static Usuario buscarPorEmail(String email) throws IOException{
+        for (Usuario usuario : carregarUsuario()) {
+            if (usuario.getEmail().equals(email)) {
+                return usuario;
+            }
+        }
+        System.out.println("Nenhum usuario encontrado");
+        return null;
+    }
+
 
     public static void main(String[] args) throws IOException{
         iniciarUsuariosCSV();
