@@ -22,10 +22,6 @@ public class LoginController {
     @FXML
     private PasswordField campoSenha;
 
-    ArrayList<Usuario> listaUsuario = UsuariosDAO.carregarUsuario();
-
-    public LoginController() throws IOException {
-    }
 
     @FXML
     public void entrar(ActionEvent actionEvent) throws IOException, CampoVazioException {
@@ -44,7 +40,6 @@ public class LoginController {
         }
         Usuario usuario = UsuariosDAO.buscarPorEmail(email);
         if (usuario !=null && usuario.getSenha_hash().equals(senha)) {
-            System.out.println("Login realizado com sucesso");
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/ipet/ipet/view/tela_inicial.fxml")
             );
