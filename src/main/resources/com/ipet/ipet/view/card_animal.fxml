@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<VBox id="CardAnimal" maxWidth="172.0" minHeight="192.0" minWidth="172.0" prefHeight="192.0" prefWidth="172.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 14; -fx-cursor: hand;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+    <clip>
+        <Rectangle arcHeight="28.0" arcWidth="28.0" height="192.0" width="172.0" />
+    </clip>
+    <children>
+        <ImageView id="ImagemAnimal" fitHeight="126.0" fitWidth="172.0" pickOnBounds="true" />
+        <VBox alignment="CENTER_LEFT" minHeight="66.0" prefHeight="66.0" prefWidth="172.0" spacing="2.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 14 14;">
+            <padding>
+                <Insets bottom="7.0" left="12.0" right="10.0" top="8.0" />
+            </padding>
+            <children>
+                <Label id="NomeAnimal" style="-fx-font-weight: normal;" text="Nome" textFill="#111111">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <Label id="DescricaoAnimal" style="-fx-font-weight: normal;" text="Descrição" textFill="GREY">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                </Label>
+                <Label id="IdadeAnimal" style="-fx-font-weight: normal;" text="Idade" textFill="GREY">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                </Label>
+            </children>
+        </VBox>
+    </children>
+</VBox>
