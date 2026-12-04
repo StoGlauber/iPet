@@ -123,14 +123,7 @@ public class AnimaisDAO {
         return carregarAnimal().stream().filter(a -> a.getIdDoador() == doadorId).collect(Collectors.toCollection(ArrayList::new));
     }
 
-    public static void main(String[] args) throws IOException{
-        iniciarAnimalCSV();
-        Animal teste = new Animal("garoa", 2, 1, Especie.GATO, "pelado",2, "Grande", "masculino", StatusAnimal.DISPONIVEL, "foto", "gente boa dms");
-        ArrayList<Animal> animais = new ArrayList<>();
-        animais.add(teste);
-        File arquivo = new File("dados" + File.separator + "animais.csv");
-        salvar(animais, arquivo);
-    }
+
 
 
 }

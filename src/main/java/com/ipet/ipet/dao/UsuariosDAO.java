@@ -125,13 +125,5 @@ public class UsuariosDAO {
     }
 
 
-    public static void main(String[] args) throws IOException{
-        iniciarUsuariosCSV();
-        Usuario teste = new UsuarioDoador("Iharley", 1, "Tanhaçuquistão", "Bahia", "iharleyzinhoAcertinho@gmail.com","xxx", "foto");
-        ArrayList<Usuario> usuarios = new ArrayList<>();
-        usuarios.add(teste);
-        salvar(usuarios, ARQUIVO);
-    }
-
 
 }
