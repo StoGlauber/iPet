@@ -36,7 +36,7 @@
                   <Insets />
                </VBox.margin>
             </ImageView>
-            <TextField maxHeight="40.0" maxWidth="250.0" opacity="0.8" prefHeight="40.0" prefWidth="250.0" promptText="email" style="-fx-background-radius: 20; -fx-background-color: rgba(225, 225, 225, 1);">
+            <TextField fx:id="campoEmail" maxHeight="40.0" maxWidth="250.0" opacity="0.8" prefHeight="40.0" prefWidth="250.0" promptText="email" style="-fx-background-radius: 20; -fx-background-color: rgba(225, 225, 225, 1);">
                <font>
                   <Font name="Arial" size="20.0" />
                </font>
