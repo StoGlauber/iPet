@@ -1,6 +1,7 @@
 module com.ipet.ipet {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.desktop;
 
 
     opens com.ipet.ipet to javafx.fxml;

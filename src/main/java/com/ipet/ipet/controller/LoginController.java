@@ -13,6 +13,7 @@ import javafx.scene.control.PasswordField;
 import javafx.stage.Stage;
 import javafx.scene.control.Alert;
 
+import javafx.scene.control.Button;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -53,6 +54,21 @@ public class LoginController {
             alerta.setHeaderText(null);
             alerta.setContentText("E-mail ou senha incorretos.");
             alerta.showAndWait();
+        }
+
+
+    }
+
+    @FXML private Button botaoCadastrar;
+
+    @FXML
+    private void abrirCadastro() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ipet/ipet/view/cadastrar_usuario.fxml"));
+            Parent raiz = loader.load();
+            botaoCadastrar.getScene().setRoot(raiz);
+        } catch (IOException e) {
+            new Alert(Alert.AlertType.ERROR, "Não foi possível abrir o cadastro.").showAndWait();
         }
     }
 }

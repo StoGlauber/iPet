@@ -49,7 +49,7 @@
             </PasswordField>
             <HBox maxWidth="240.0" prefHeight="30.0" prefWidth="140.0">
                <children>
-                  <Button mnemonicParsing="false" style="-fx-background-radius: 20; -fx-background-color: rgba(173, 107, 57, 1);" text="Cadastrar" textFill="#00000094">
+                  <Button fx:id="botaoCadastrar" mnemonicParsing="false" style="-fx-background-radius: 20; -fx-background-color: rgba(173, 107, 57, 1);" text="Cadastrar" textFill="#00000094" onAction="#abrirCadastro">
                      <font>
                         <Font name="Yu Gothic UI Semibold" size="18.0" />
                      </font>
