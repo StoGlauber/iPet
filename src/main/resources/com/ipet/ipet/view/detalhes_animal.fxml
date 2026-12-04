@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Arc?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="TelaDetalheAnimal" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="646.0" prefWidth="900.0" style="-fx-background-color: #DEDEDE;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+
+   <!-- ================= BARRA SUPERIOR (igual à tela inicial) ================= -->
+   <top>
+      <BorderPane fx:id="BarraSuperior" maxHeight="46.0" minHeight="45.0" prefHeight="45.0" prefWidth="927.0" style="-fx-background-color: #202020;" BorderPane.alignment="CENTER">
+         <left>
+            <ImageView fx:id="Logo" fitHeight="34.0" fitWidth="82.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
+               <image>
+                  <Image url="@../imagens/logo.png" />
+               </image>
+               <BorderPane.margin>
+                  <Insets left="8.0" />
+               </BorderPane.margin>
+            </ImageView>
+         </left>
+         <center>
+            <TextField fx:id="CampoPesquisa" maxWidth="390.0" prefHeight="39.0" prefWidth="390.0" promptText="Pesquisar" style="-fx-background-color: #E5E5E5; -fx-background-radius: 22; -fx-border-radius: 22; -fx-border-color: transparent; -fx-prompt-text-fill: #777777; -fx-font-size: 14px;" BorderPane.alignment="CENTER" />
+         </center>
+         <right>
+            <HBox fx:id="Icones" prefHeight="100.0" prefWidth="88.0" spacing="16.0" BorderPane.alignment="CENTER_RIGHT">
+               <padding>
+                  <Insets right="18.0" />
+               </padding>
+               <children>
+                  <Pane fx:id="IconeUsuario" maxHeight="25.0" maxWidth="25.0" prefHeight="25.0" prefWidth="25.0">
+                     <children>
+                        <Arc centerX="12.5" centerY="20.0" fill="#1f93ff00" length="180.0" radiusX="7.0" radiusY="5.0" stroke="#c87532" strokeType="INSIDE" strokeWidth="1.5" />
+                        <Circle centerX="12.5" centerY="12.5" fill="#de000000" radius="10.5" stroke="#c87532" strokeType="INSIDE" strokeWidth="1.7" />
+                        <Circle centerX="12.5" centerY="9.5" fill="#1f93ff00" radius="3.5" stroke="#c87532" strokeType="INSIDE" strokeWidth="1.5" />
+                     </children>
+                     <HBox.margin>
+                        <Insets top="10.0" />
+                     </HBox.margin>
+                  </Pane>
+                  <Button mnemonicParsing="false" style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+                     <graphic>
+                        <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../imagens/menu_24dp_AD6B39_FILL0_wght400_GRAD0_opsz24.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <HBox.margin>
+                        <Insets top="10.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+         </right>
+      </BorderPane>
+   </top>
+
+   <!-- ================= CONTEÚDO ================= -->
+   <center>
+      <ScrollPane fx:id="ScrollConteudo" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: #DEDEDE; -fx-background: #DEDEDE; -fx-border-color: transparent;" BorderPane.alignment="CENTER">
+         <content>
+            <VBox fx:id="ConteudoPrincipal" spacing="10.0" style="-fx-background-color: #DEDEDE; -fx-padding: 11 12 20 12;">
+               <children>
+
+                  <!-- Botão voltar -->
+                  <Button fx:id="BotaoVoltar" mnemonicParsing="false" style="-fx-background-color: #CECECE; -fx-background-radius: 18; -fx-text-fill: #31464A; -fx-font-size: 13px; -fx-padding: 6 16 6 16; -fx-cursor: hand;" text="← Voltar" />
+
+                  <!-- Card principal: foto + dados -->
+                  <HBox fx:id="CardPrincipal" spacing="24.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 18 20 18 20;">
+                     <children>
+
+                        <!-- Foto com cantos arredondados -->
+                        <StackPane fx:id="ContainerFoto" maxHeight="340.0" maxWidth="340.0" minHeight="340.0" minWidth="340.0" prefHeight="340.0" prefWidth="340.0" style="-fx-background-color: #202020; -fx-background-radius: 16;">
+                           <clip>
+                              <Rectangle arcHeight="32.0" arcWidth="32.0" height="340.0" width="340.0" />
+                           </clip>
+                           <children>
+                              <ImageView fx:id="ImagemAnimal" fitHeight="340.0" fitWidth="340.0" pickOnBounds="true" preserveRatio="true" />
+                           </children>
+                        </StackPane>
+
+                        <!-- Informações -->
+                        <VBox fx:id="InformacoesAnimal" spacing="6.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label fx:id="NomeAnimal" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Nome do animal">
+                                 <font>
+                                    <Font size="28.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="StatusAnimal" style="-fx-font-weight: bold; -fx-text-fill: #AD6B39;" text="Disponível para adoção">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+
+                              <Region prefHeight="8.0" />
+
+                              <Label fx:id="EspecieAnimal" text="ESPÉCIE: -" textFill="GREY">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="RacaAnimal" text="RAÇA: -" textFill="GREY">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="IdadeAnimal" text="IDADE: -" textFill="GREY">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="PorteAnimal" text="PORTE: -" textFill="GREY">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="SexoAnimal" text="SEXO: -" textFill="GREY">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+
+                              <Region VBox.vgrow="ALWAYS" />
+
+                              <Button fx:id="BotaoInteresse" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #C87532; -fx-background-radius: 22; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-cursor: hand;" text="Tenho interesse" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <!-- Seção Sobre -->
+                  <VBox fx:id="SecaoSobre" maxWidth="10000.0" spacing="7.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
+                     <children>
+                        <Label fx:id="TituloSobre" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Sobre" textFill="#2c3e42">
+                           <font>
+                              <Font size="21.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="DescricaoAnimal" text="Descrição do animal aparece aqui." textFill="#111111" wrapText="true">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+
+                  <!-- Seção Doador -->
+                  <VBox fx:id="SecaoDoador" maxWidth="10000.0" spacing="7.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
+                     <children>
+                        <Label fx:id="TituloDoador" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Doador" textFill="#2c3e42">
+                           <font>
+                              <Font size="21.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="NomeDoador" text="Nome do doador" textFill="#111111">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="LocalDoador" text="Cidade - Estado" textFill="GREY">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>
