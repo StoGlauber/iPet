@@ -13,6 +13,9 @@ public class CadastroController {
 
     @FXML
     private TextField campoNome;
+
+
+    
     @FXML
     private TextField campoCidade;
 

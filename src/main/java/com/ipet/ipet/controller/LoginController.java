@@ -70,4 +70,6 @@ public class LoginController {
             new Alert(Alert.AlertType.ERROR, "Não foi possível abrir o cadastro.").showAndWait();
         }
     }
+
+
 }
