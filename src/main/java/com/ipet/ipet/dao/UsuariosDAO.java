@@ -81,7 +81,7 @@ public class UsuariosDAO {
         return texto.replace(";", ",").replace("\r", " ").replace("\n", " ");
     }
 
-    public void inserir(Usuario a) throws IOException {
+    public static void inserir(Usuario a) throws IOException {
         ArrayList<Usuario> lista = carregarUsuario();
         int proximoId = lista.stream().mapToInt(Usuario::getId).max().orElse(0) + 1;
         a.setId(proximoId);
@@ -123,6 +123,13 @@ public class UsuariosDAO {
         System.out.println("Nenhum usuario encontrado");
         return null;
     }
+
+    public static Optional<Usuario> buscarPorEmailOptimal(String email) throws IOException{
+        return carregarUsuario().stream()
+                .filter(u -> u.getEmail().equalsIgnoreCase(email))
+                .findFirst();
+    }
+
 
 
 

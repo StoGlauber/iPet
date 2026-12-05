@@ -28,7 +28,7 @@
             <StackPane prefHeight="270.0" prefWidth="220.0" style="-fx-background-color: #2B2B2B; -fx-border-color: #AD6B39; -fx-border-style: dashed; -fx-border-width: 2;">
                <children>
                   <Label text="🐾" textFill="#AD6B39" style="-fx-font-size: 48px;" />
-                  <ImageView fitHeight="266.0" fitWidth="216.0" preserveRatio="true" />
+                  <ImageView fx:id="imgFoto" fitHeight="266.0" fitWidth="216.0" preserveRatio="true" />
                </children>
             </StackPane>
             <Button maxWidth="Infinity" mnemonicParsing="false" prefHeight="28.0" style="-fx-background-color: #555555; -fx-cursor: hand;" text="Escolher foto" textFill="WHITE" />

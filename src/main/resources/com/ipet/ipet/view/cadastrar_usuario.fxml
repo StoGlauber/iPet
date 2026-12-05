@@ -35,7 +35,7 @@
                   <ImageView fx:id="imgFoto" fitHeight="266.0" fitWidth="216.0" preserveRatio="true" />
                </children>
             </StackPane>
-            <Button fx:id="btnEscolherFoto" maxWidth="Infinity" mnemonicParsing="false" prefHeight="28.0" style="-fx-background-color: #555555; -fx-cursor: hand;" text="Escolher foto" textFill="WHITE" />
+            <Button fx:id="btnEscolherFoto" onAction="#selecionarFoto" maxWidth="Infinity" mnemonicParsing="false" prefHeight="28.0" style="-fx-background-color: #555555; -fx-cursor: hand;" text="Escolher foto" textFill="WHITE" />
             <Label style="-fx-font-size: 11px;" text="Foto opcional" textFill="#888888" />
          </children>
       </VBox>
@@ -49,10 +49,10 @@
             <PasswordField fx:id="txtConfirmarSenha" prefHeight="28.0" promptText="Confirmar senha" style="-fx-background-color: #2B2B2B; -fx-text-fill: white; -fx-prompt-text-fill: #888888;" />
             <Label style="-fx-font-size: 11px;" text="Tipo de usuário" textFill="#888888" />
             <ChoiceBox fx:id="cbTipo" maxWidth="Infinity" prefHeight="28.0" style="-fx-background-color: #2B2B2B; -fx-text-base-color: white;" />
-            <Button fx:id="btnCadastrar" maxWidth="Infinity" mnemonicParsing="false" prefHeight="30.0" style="-fx-background-color: #AD6B39; -fx-cursor: hand;" text="Realizar cadastro" textFill="WHITE" />
+            <Button fx:id="btnCadastrar" onAction="#cadastrar" maxWidth="Infinity" mnemonicParsing="false" prefHeight="30.0" style="-fx-background-color: #AD6B39; -fx-cursor: hand;" text="Realizar cadastro" textFill="WHITE" />
          </children>
       </VBox>
-      <Button fx:id="btnVoltar" layoutX="23.0" layoutY="20.0" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+      <Button fx:id="btnVoltar" onAction="#voltarLogin" layoutX="23.0" layoutY="20.0" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
          <graphic>
             <ImageView fitHeight="20.0" fitWidth="27.0" pickOnBounds="true" preserveRatio="true">
                <image>
