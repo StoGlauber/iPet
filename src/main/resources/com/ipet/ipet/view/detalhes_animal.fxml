@@ -18,9 +18,8 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="TelaDetalheAnimal" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="646.0" prefWidth="900.0" style="-fx-background-color: #DEDEDE;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:id="TelaDetalheAnimal" fx:controller="com.ipet.ipet.controller.DetalheAnimalController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="646.0" prefWidth="900.0" style="-fx-background-color: #DEDEDE;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
 
-   <!-- ================= BARRA SUPERIOR (igual à tela inicial) ================= -->
    <top>
       <BorderPane fx:id="BarraSuperior" maxHeight="46.0" minHeight="45.0" prefHeight="45.0" prefWidth="927.0" style="-fx-background-color: #202020;" BorderPane.alignment="CENTER">
          <left>
@@ -42,7 +41,7 @@
                   <Insets right="18.0" />
                </padding>
                <children>
-                  <Pane fx:id="IconeUsuario" maxHeight="25.0" maxWidth="25.0" prefHeight="25.0" prefWidth="25.0">
+                  <Pane fx:id="IconeUsuario" maxHeight="25.0" maxWidth="25.0" onMouseClicked="#abrirPerfil" prefHeight="25.0" prefWidth="25.0" style="-fx-cursor: hand;">
                      <children>
                         <Arc centerX="12.5" centerY="20.0" fill="#1f93ff00" length="180.0" radiusX="7.0" radiusY="5.0" stroke="#c87532" strokeType="INSIDE" strokeWidth="1.5" />
                         <Circle centerX="12.5" centerY="12.5" fill="#de000000" radius="10.5" stroke="#c87532" strokeType="INSIDE" strokeWidth="1.7" />
@@ -52,7 +51,7 @@
                         <Insets top="10.0" />
                      </HBox.margin>
                   </Pane>
-                  <Button mnemonicParsing="false" style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+                  <Button fx:id="BotaoMenu" mnemonicParsing="false" onAction="#abrirMenu" style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
                      <graphic>
                         <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -70,21 +69,17 @@
       </BorderPane>
    </top>
 
-   <!-- ================= CONTEÚDO ================= -->
    <center>
       <ScrollPane fx:id="ScrollConteudo" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: #DEDEDE; -fx-background: #DEDEDE; -fx-border-color: transparent;" BorderPane.alignment="CENTER">
          <content>
             <VBox fx:id="ConteudoPrincipal" spacing="10.0" style="-fx-background-color: #DEDEDE; -fx-padding: 11 12 20 12;">
                <children>
 
-                  <!-- Botão voltar -->
                   <Button fx:id="BotaoVoltar" mnemonicParsing="false" style="-fx-background-color: #CECECE; -fx-background-radius: 18; -fx-text-fill: #31464A; -fx-font-size: 13px; -fx-padding: 6 16 6 16; -fx-cursor: hand;" text="← Voltar" />
 
-                  <!-- Card principal: foto + dados -->
                   <HBox fx:id="CardPrincipal" spacing="24.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 18 20 18 20;">
                      <children>
 
-                        <!-- Foto com cantos arredondados -->
                         <StackPane fx:id="ContainerFoto" maxHeight="340.0" maxWidth="340.0" minHeight="340.0" minWidth="340.0" prefHeight="340.0" prefWidth="340.0" style="-fx-background-color: #202020; -fx-background-radius: 16;">
                            <clip>
                               <Rectangle arcHeight="32.0" arcWidth="32.0" height="340.0" width="340.0" />
@@ -94,7 +89,6 @@
                            </children>
                         </StackPane>
 
-                        <!-- Informações -->
                         <VBox fx:id="InformacoesAnimal" spacing="6.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label fx:id="NomeAnimal" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Nome do animal">
@@ -144,7 +138,6 @@
                      </children>
                   </HBox>
 
-                  <!-- Seção Sobre -->
                   <VBox fx:id="SecaoSobre" maxWidth="10000.0" spacing="7.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
                      <children>
                         <Label fx:id="TituloSobre" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Sobre" textFill="#2c3e42">
@@ -160,7 +153,6 @@
                      </children>
                   </VBox>
 
-                  <!-- Seção Doador -->
                   <VBox fx:id="SecaoDoador" maxWidth="10000.0" spacing="7.0" style="-fx-background-color: #CECECE; -fx-background-radius: 22; -fx-padding: 12 15 14 15;">
                      <children>
                         <Label fx:id="TituloDoador" style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #31464A;" text="Doador" textFill="#2c3e42">
