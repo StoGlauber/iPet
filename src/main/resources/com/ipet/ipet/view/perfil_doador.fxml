@@ -115,7 +115,7 @@
                               <Font name="System Bold" size="22.0" />
                            </font>
                         </Label>
-                        <Button fx:id="BotaoCadastrarAnimal" mnemonicParsing="false" onAction="#cadastrarAnimal" prefHeight="48.0" style="-fx-background-color: #ad6b39; -fx-background-radius: 8; -fx-border-radius: 8; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-cursor: hand;" text="+ Cadastrar animal pra doação">
+                        <Button fx:id="botaoCadastrarAnimal" mnemonicParsing="false" onAction="#cadastrarAnimal" prefHeight="48.0" style="-fx-background-color: #ad6b39; -fx-background-radius: 8; -fx-border-radius: 8; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-cursor: hand;" text="+ Cadastrar animal pra doação">
                            <font>
                               <Font name="System Bold" size="15.0" />
                            </font>
