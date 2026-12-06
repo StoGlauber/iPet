@@ -1,6 +1,6 @@
 package com.ipet.ipet.controller;
 
-import com.ipet.ipet.Excessões.CampoVazioException;
+import com.ipet.ipet.excecoes.CampoVazioException;
 import com.ipet.ipet.model.Usuario;
 import com.ipet.ipet.dao.UsuariosDAO;
 import com.ipet.ipet.util.Sessao;

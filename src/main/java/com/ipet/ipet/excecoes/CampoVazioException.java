@@ -1,4 +1,4 @@
-package com.ipet.ipet.Excessões;
+package com.ipet.ipet.excecoes;
 
 public class CampoVazioException extends Exception{
     public CampoVazioException(String msg){
