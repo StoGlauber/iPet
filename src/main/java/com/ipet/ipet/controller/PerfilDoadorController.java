@@ -15,7 +15,7 @@ public class PerfilDoadorController {
      public void cadastrarAnimal(ActionEvent event) {
         try{
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("src/main/resources/com/ipet/ipet/view/perfil_doador.fxml")
+                    getClass().getResource("src/main/resources/com/ipet/ipet/view/cadastro_animal.fxml")
             );
 
             Parent root = loader.load();
