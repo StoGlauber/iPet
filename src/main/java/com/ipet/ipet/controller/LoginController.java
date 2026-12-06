@@ -3,6 +3,7 @@ package com.ipet.ipet.controller;
 import com.ipet.ipet.Excessões.CampoVazioException;
 import com.ipet.ipet.model.Usuario;
 import com.ipet.ipet.dao.UsuariosDAO;
+import com.ipet.ipet.util.Sessao;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -44,6 +45,7 @@ public class LoginController {
         Usuario usuario = UsuariosDAO.buscarPorEmail(email);
 
         if (usuario != null && usuario.getSenha_hash().equals(senha)) {
+            Sessao.setUsuarioLogado(usuario);
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/ipet/ipet/view/tela_inicial.fxml")
             );

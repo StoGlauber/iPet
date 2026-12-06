@@ -36,7 +36,7 @@ public class AnimaisDAO {
                     StatusAnimal status = StatusAnimal.valueOf(campos[8]);
                     String foto = campos[9].trim();
                     String descricao = campos[10].trim();
-                    Animal animal = new Animal(nome, idAnimal, idade, especie, raca, idDoador, porte, sexo, status, foto, descricao);
+                    Animal animal = new Animal(nome, idade, idAnimal, especie, raca, idDoador, porte, sexo, status, foto, descricao);
                     listaAnimais.add(animal);
                 } catch (NumberFormatException | ArrayIndexOutOfBoundsException ex) {
                     System.out.println("Linha " + numeroLinha + "inválida");
