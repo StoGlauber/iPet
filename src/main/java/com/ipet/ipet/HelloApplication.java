@@ -15,7 +15,7 @@ public class HelloApplication extends Application {
 
         FXMLLoader fxmlLoader = new FXMLLoader(
                 HelloApplication.class.getResource(
-                        "/com/ipet/ipet/view/cadastro_animal.fxml"
+                        "/com/ipet/ipet/view/tela_inicial.fxml"
                 )
         );
 
