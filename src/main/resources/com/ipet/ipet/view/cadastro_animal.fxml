@@ -11,8 +11,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-
-<AnchorPane prefHeight="480.0" prefWidth="700.0" style="-fx-background-color: #1E1E1E;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="480.0" prefWidth="700.0" style="-fx-background-color: #1E1E1E;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ipet.ipet.controller.CadastroAnimalController">
    <children>
       <ImageView fitHeight="47.0" fitWidth="134.0" layoutX="283.0" layoutY="20.0">
          <image>
@@ -20,33 +19,42 @@
          </image>
       </ImageView>
 
-      <Label alignment="CENTER" layoutY="75.0" prefWidth="700.0" text="Cadastrar animal" textFill="WHITE" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+      <Label alignment="CENTER" layoutY="75.0" prefWidth="700.0" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Cadastrar animal" textFill="WHITE" />
 
       <!-- Foto -->
       <VBox alignment="TOP_CENTER" layoutX="60.0" layoutY="125.0" prefWidth="220.0" spacing="8.0">
          <children>
             <StackPane prefHeight="270.0" prefWidth="220.0" style="-fx-background-color: #2B2B2B; -fx-border-color: #AD6B39; -fx-border-style: dashed; -fx-border-width: 2;">
                <children>
-                  <Label text="🐾" textFill="#AD6B39" style="-fx-font-size: 48px;" />
+                  <Label style="-fx-font-size: 18px;" text="Adicionar foto" textFill="#AD6B39" />
                   <ImageView fx:id="imgFoto" fitHeight="266.0" fitWidth="216.0" preserveRatio="true" />
                </children>
             </StackPane>
-            <Button maxWidth="Infinity" mnemonicParsing="false" prefHeight="28.0" style="-fx-background-color: #555555; -fx-cursor: hand;" text="Escolher foto" textFill="WHITE" />
+            <Button fx:id="botaoEscolherFoto" maxWidth="Infinity" mnemonicParsing="false" onAction="#selecionarFoto" prefHeight="28.0" style="-fx-background-color: #555555; -fx-cursor: hand;" text="Escolher foto" textFill="WHITE" />
          </children>
       </VBox>
 
       <!-- Formulário -->
       <VBox layoutX="330.0" layoutY="125.0" prefWidth="300.0" spacing="8.0">
          <children>
-            <TextField prefHeight="28.0" promptText="Nome" style="-fx-background-color: #2B2B2B; -fx-text-fill: white; -fx-prompt-text-fill: #888888;" />
-            <TextField prefHeight="28.0" promptText="Idade" style="-fx-background-color: #2B2B2B; -fx-text-fill: white; -fx-prompt-text-fill: #888888;" />
-            <ComboBox maxWidth="Infinity" prefHeight="28.0" promptText="Espécie" style="-fx-background-color: #2B2B2B; -fx-text-base-color: white; -fx-prompt-text-fill: #888888;" />
-            <TextField prefHeight="28.0" promptText="Raça" style="-fx-background-color: #2B2B2B; -fx-text-fill: white; -fx-prompt-text-fill: #888888;" />
-            <ComboBox maxWidth="Infinity" prefHeight="28.0" promptText="Porte" style="-fx-background-color: #2B2B2B; -fx-text-base-color: white; -fx-prompt-text-fill: #888888;" />
-            <ComboBox maxWidth="Infinity" prefHeight="28.0" promptText="Sexo" style="-fx-background-color: #2B2B2B; -fx-text-base-color: white; -fx-prompt-text-fill: #888888;" />
-            <TextArea prefHeight="70.0" promptText="Descrição" wrapText="true" style="-fx-control-inner-background: #2B2B2B; -fx-text-fill: white; -fx-prompt-text-fill: #888888;" />
-            <Button maxWidth="Infinity" mnemonicParsing="false" prefHeight="30.0" style="-fx-background-color: #AD6B39; -fx-cursor: hand;" text="Cadastrar animal" textFill="WHITE" />
+            <TextField fx:id="campoNomeAnimal" prefHeight="28.0" promptText="Nome" style="-fx-background-color: #2B2B2B; -fx-text-fill: white; -fx-prompt-text-fill: #888888;" />
+            <TextField fx:id="campoIdadeAnimal" prefHeight="28.0" promptText="Idade" style="-fx-background-color: #2B2B2B; -fx-text-fill: white; -fx-prompt-text-fill: #888888;" />
+            <ComboBox fx:id="campoEspecie" maxWidth="Infinity" prefHeight="28.0" promptText="Espécie" style="-fx-background-color: #2B2B2B; -fx-text-base-color: white; -fx-prompt-text-fill: #888888;" />
+            <TextField fx:id="campoRaca" prefHeight="28.0" promptText="Raça" style="-fx-background-color: #2B2B2B; -fx-text-fill: white; -fx-prompt-text-fill: #888888;" />
+            <ComboBox fx:id="campoPorte" maxWidth="Infinity" prefHeight="28.0" promptText="Porte" style="-fx-background-color: #2B2B2B; -fx-text-base-color: white; -fx-prompt-text-fill: #888888;" />
+            <ComboBox fx:id="campoSexo" maxWidth="Infinity" prefHeight="28.0" promptText="Sexo" style="-fx-background-color: #2B2B2B; -fx-text-base-color: white; -fx-prompt-text-fill: #888888;" />
+            <TextArea fx:id="campoDescricao" prefHeight="70.0" promptText="Descrição" style="-fx-control-inner-background: #2B2B2B; -fx-text-fill: white; -fx-prompt-text-fill: #888888;" wrapText="true" />
+            <Button fx:id="botaoCadastrarAnimal" maxWidth="Infinity" mnemonicParsing="false" onAction="#cadastrarAnimal" prefHeight="30.0" style="-fx-background-color: #AD6B39; -fx-cursor: hand;" text="Cadastrar animal" textFill="WHITE" />
          </children>
       </VBox>
+      <Button fx:id="btnVoltar" layoutX="23.0" layoutY="20.0" mnemonicParsing="false" onAction="#voltarPagina" style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;">
+         <graphic>
+            <ImageView fitHeight="20.0" fitWidth="27.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../imagens/arrow_back_ios_24dp_AD6B39_FILL0_wght400_GRAD0_opsz24.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
    </children>
 </AnchorPane>

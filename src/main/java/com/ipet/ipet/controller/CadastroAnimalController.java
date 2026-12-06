@@ -5,8 +5,9 @@ import com.ipet.ipet.dao.AnimaisDAO;
 import com.ipet.ipet.model.Animal;
 import com.ipet.ipet.model.Especie;
 import com.ipet.ipet.model.StatusAnimal;
-
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -23,6 +24,9 @@ public class CadastroAnimalController {
 
     @FXML
     private ImageView imgFoto;
+
+    @FXML
+    private Button btnVoltar;
 
     @FXML
     private Button botaoEscolherFoto;
@@ -57,7 +61,7 @@ public class CadastroAnimalController {
 
 
     @FXML
-    public void initialize() {
+    private void initialize() {
 
         campoEspecie.getItems().addAll(
                 "CACHORRO",
@@ -144,7 +148,7 @@ public class CadastroAnimalController {
 
 
     @FXML
-    private void cadastrarAnimal() {
+    public void cadastrarAnimal() {
 
         String nome = campoNomeAnimal.getText();
         String idadeTexto = campoIdadeAnimal.getText();
@@ -281,5 +285,19 @@ public class CadastroAnimalController {
         alerta.setContentText(mensagem);
 
         alerta.showAndWait();
+    }
+    @FXML
+    private void voltarPagina() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/ipet/ipet/view/perfil_doador.fxml"));
+            Parent raiz = loader.load();
+            btnVoltar.getScene().setRoot(raiz);
+        } catch (IOException e) {
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setHeaderText(null);
+            alerta.setContentText("Não foi possível voltar para a tela inicial.");
+            alerta.showAndWait();
+        }
     }
 }
