@@ -94,7 +94,7 @@ public class PerfilDoadorController {
         resumo.setStyle(
                 "-fx-text-fill: #7f8080; fx-font_size: 14;"
         );
-        VBox nomeEResumo = new VBox(15);
+        VBox nomeEResumo = new VBox(7);
         nomeEResumo.setAlignment(Pos.CENTER_LEFT);
         nomeEResumo.getChildren().addAll(nome, resumo);
         Button botaoRemover = new Button("Remover");
