@@ -150,6 +150,6 @@ public class CadastroController {
         String novoNome = UUID.randomUUID() + ext;
         Files.copy(origem.toPath(), new File(pasta, novoNome).toPath(),
                 StandardCopyOption.REPLACE_EXISTING);
-        return novoNome;
-    }
+        return "fotos/usuario/" + novoNome;
+   }
 }
