@@ -109,5 +109,15 @@ public class InteressesDAO {
     public static boolean existePendente(int idAnimal, int idAdotante) throws IOException {
         return carregarInteresse().stream().anyMatch(i -> i.getIdAnimal() == idAnimal && i.getIdAdotante() == idAdotante && i.getStatus() == StatusSolicitacao.PENDENTE);
     }
+
+    public static void recusarPendentesDoAnimal(int idAnimal) throws IOException {
+        ArrayList<Interesse> lista = carregarInteresse();
+        for (Interesse i : lista) {
+            if (i.getIdAnimal() == idAnimal && i.getStatus() == StatusSolicitacao.PENDENTE) {
+                i.recusar();
+            }
+        }
+        salvar(lista, ARQUIVO);
+    }
 }
 

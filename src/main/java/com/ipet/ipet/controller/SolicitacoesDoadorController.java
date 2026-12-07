@@ -62,6 +62,7 @@ public class SolicitacoesDoadorController {
         try {
             interesse.aprovar();
             InteressesDAO.atualizar(interesse);
+            InteressesDAO.recusarPendentesDoAnimal(interesse.getIdAnimal());
             Optional<Animal> animal = new AnimaisDAO().buscarPorId(interesse.getIdAnimal());
             if (animal.isPresent()) {
                 animal.get().setStatus(StatusAnimal.ADOTADO);
