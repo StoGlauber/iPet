@@ -46,6 +46,14 @@ public class LoginController {
 
         if (usuario != null && usuario.getSenha_hash().equals(senha)) {
             Sessao.setUsuarioLogado(usuario);
+            if(Sessao.getUsuarioLogado().getTipo().equals("DOADOR")){
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/com/ipet/ipet/view/perfil_doador.fxml")
+                );
+                Parent root = loader.load();
+                Stage stage = (Stage) campoEmail.getScene().getWindow();
+                stage.setScene(new Scene(root));
+            } else {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/ipet/ipet/view/tela_inicial.fxml")
             );
