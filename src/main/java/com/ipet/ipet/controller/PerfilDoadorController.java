@@ -1,6 +1,7 @@
 package com.ipet.ipet.controller;
 
 import com.ipet.ipet.dao.AnimaisDAO;
+import com.ipet.ipet.dao.UsuariosDAO;
 import com.ipet.ipet.model.Animal;
 import com.ipet.ipet.model.Usuario;
 import com.ipet.ipet.util.Sessao;
@@ -24,6 +25,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
+
 
 public class PerfilDoadorController {
 
@@ -114,6 +116,13 @@ public class PerfilDoadorController {
 
         Label status = new Label(animal.getStatus().toString());
 
+        botaoRemover.setOnAction(event -> {
+            try {
+                AnimaisDAO.removerAnimal(animal.getIdAnimal());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
         status.setStyle(
                 "-fx-background-color: #407480;" +
                         "-fx-background-radius: 20;" +
@@ -131,19 +140,11 @@ public class PerfilDoadorController {
                         "-fx-cursor: hand;"
         );
 
-        Button botaoEditar = new Button("Editar");
 
-        botaoEditar.setStyle(
-                "-fx-background-color: #2C3E42;" +
-                        "-fx-background-radius: 8;" +
-                        "-fx-text-fill: #ffffff;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-cursor: hand;"
-        );
         Region espaco = new Region();
         HBox.setHgrow(espaco, Priority.ALWAYS);
 
-        cartao.getChildren().addAll(fotoView, nomeEResumo,espaco, status, botaoRemover, botaoEditar);
+        cartao.getChildren().addAll(fotoView, nomeEResumo,espaco, status, botaoRemover);
 
 
 

@@ -84,12 +84,12 @@ public class CadastroController {
 
     @FXML
     private void cadastrar() {
-        String nome = txtNome.getText().trim();
-        String email = txtEmail.getText().trim();
-        String cidade = "Vitória da Conquista";
-        String estado = "Bahia";
-        String senha = txtSenha.getText();
-        String tipo = cbTipo.getValue();
+        String nome = UsuariosDAO.limpar(txtNome.getText().trim());
+        String email = UsuariosDAO.limpar(txtEmail.getText().trim());
+        String cidade = UsuariosDAO.limpar("Vitória da Conquista");
+        String estado = UsuariosDAO.limpar("Bahia");
+        String senha = UsuariosDAO.limpar(txtSenha.getText());
+        String tipo = UsuariosDAO.limpar(cbTipo.getValue());
 
         if (nome.isEmpty() || email.isEmpty() || cidade.isEmpty() || estado.isEmpty()) {
             alerta(Alert.AlertType.WARNING, "Preencha todos os campos.");
@@ -114,7 +114,7 @@ public class CadastroController {
                 return;
             }
 
-            String foto = arquivoFoto != null ? copiarFoto(arquivoFoto) : "";
+            String foto = arquivoFoto != null ? copiarFoto(arquivoFoto) : "fotos/usuario/dyn-633c410bf35a53d7c59ca706d38a6e58.png";
 
             Usuario u = tipo.equals("DOADOR")
                     ? new UsuarioDoador(nome, 0, cidade, estado, email, senha, foto)
