@@ -117,6 +117,17 @@ public class PerfilDoadorController {
                         "-fx-cursor: hand;"
         );
 
+        Button botaoEditar = new Button("Editar");
+
+        botaoEditar.setStyle(
+                "-fx-background-color: #2C3E42;" +
+                        "-fx-background-radius: 8;" +
+                        "-fx-text-fill: #ffffff;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-cursor: hand;"
+        );
+        cartao.getChildren().addAll(fotoView, nomeEResumo, status, botaoRemover, botaoEditar);
+
         return cartao;
     }
 
