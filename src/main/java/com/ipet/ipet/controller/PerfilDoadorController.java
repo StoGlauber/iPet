@@ -26,7 +26,6 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 
-import static com.ipet.ipet.dao.AnimaisDAO.removerAnimal;
 
 public class PerfilDoadorController {
 
