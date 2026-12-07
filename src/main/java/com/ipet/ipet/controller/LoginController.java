@@ -26,6 +26,7 @@ public class LoginController {
     @FXML
     private Button botaoCadastrar;
 
+
     @FXML
     public void entrar(ActionEvent actionEvent) throws IOException {
         String email = campoEmail.getText().trim();
@@ -46,7 +47,7 @@ public class LoginController {
 
         if (usuario != null && usuario.getSenha_hash().equals(senha)) {
             Sessao.setUsuarioLogado(usuario);
-            if(Sessao.getUsuarioLogado().getTipo().equals("DOADOR")){
+            if (Sessao.getUsuarioLogado().getTipo().equals("DOADOR")) {
                 FXMLLoader loader = new FXMLLoader(
                         getClass().getResource("/com/ipet/ipet/view/perfil_doador.fxml")
                 );
@@ -54,12 +55,13 @@ public class LoginController {
                 Stage stage = (Stage) campoEmail.getScene().getWindow();
                 stage.setScene(new Scene(root));
             } else {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/com/ipet/ipet/view/tela_inicial.fxml")
-            );
-            Parent root = loader.load();
-            Stage stage = (Stage) campoEmail.getScene().getWindow();
-            stage.setScene(new Scene(root));
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/com/ipet/ipet/view/tela_inicial.fxml")
+                );
+                Parent root = loader.load();
+                Stage stage = (Stage) campoEmail.getScene().getWindow();
+                stage.setScene(new Scene(root));
+            }
         } else {
             Alert alerta = new Alert(Alert.AlertType.ERROR);
             alerta.setHeaderText(null);

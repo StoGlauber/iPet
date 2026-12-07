@@ -1,44 +1,58 @@
 package com.ipet.ipet.controller;
 
+import com.ipet.ipet.dao.AnimaisDAO;
 import com.ipet.ipet.model.Animal;
+import com.ipet.ipet.model.Usuario;
+import com.ipet.ipet.util.Sessao;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Paint;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
-import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
+import java.net.URL;
+import java.util.ArrayList;
 
 public class PerfilDoadorController {
-    @FXML
-    public void initialize(){
 
-    }
     @FXML
     private Button botaoCadastrarAnimal;
+
+    @FXML
+    private VBox listaAnimaisPerfil;
+
+    @FXML
+    private Label mensagemSemAnimais;
+
+    private ArrayList<Animal> listaAnimais = new ArrayList<>();
+
+    @FXML
+    public void initialize() throws IOException {
+        listarCartoes();
+    }
+
     @FXML
     public void cadastrarAnimal(ActionEvent event) {
         try {
             FXMLLoader carregarFXML = new FXMLLoader( //cria objeto da classe fxmlloader que guarda o fxml
-                    getClass().getResource("src/main/resources/com/ipet/ipet/view/cadastro_animal.fxml") //getClass retorna a classe atual, get Resource busca um recursi dentro do projeto
+                    getClass().getResource("/com/ipet/ipet/view/cadastro_animal.fxml") //getClass retorna a classe atual, getResource busca um recurso dentro do projeto
             );
             Parent raiz = carregarFXML.load(); //Parent é a classe que guarda elemento capaz de conter outros elementos (filhos) no javafx
             //o load() lê o fxml e carrega a hierarquia de todos os elementos graficos. raiz recebe o AnchorPane (subclasse de Parent) nesse caso, elemento que contem todos os outros. o fxml exige q o arquivo siga esse formato (apenas um elemento principal q contem todos os outros por isso o raiz sempre recebe o elemento principal).
 
-            botaoCadastrarAnimal.getScene().setRoot(raiz); //o getscene() retorna a cena de um elemento, nesse caso do Button botao...Animal
+            botaoCadastrarAnimal.getScene().setRoot(raiz); //o getscene() retorna a cena de um elemento, nesse caso do Button BotaoCadastrarAnimal
             //uma scene é o conteudo visual de uma janela do javafx.
             //o setRoot atribui o elemento raiz de uma scene. como cada scene so tem um root, ele é substituido pelo Parent raiz.
             //Stage é uma janela, Scene é o conteudo visual de uma janela
@@ -52,7 +66,7 @@ public class PerfilDoadorController {
 
     }
 
-    private HBox criarCartaoAnimal(Animal animal){
+    private HBox criarCartaoAnimal(Animal animal) {
         HBox cartao = new HBox(15); //o parametro é o espaço entre os filhos
         cartao.setAlignment(Pos.CENTER_LEFT); //Pos é um enum com as posições e alinhamentos
 
@@ -63,14 +77,11 @@ public class PerfilDoadorController {
                 "-fx-background-color: #e1e1e1; -fx-background-radius: 12;"
         );
 
-
-
         ImageView fotoView = new ImageView();
         fotoView.setFitHeight(72);
         fotoView.setFitWidth(72);
         fotoView.setPreserveRatio(true);
-        //cria ImageView e estabelece largura e altura e preserva a propor~çao
-
+        //cria ImageView e estabelece largura e altura e preserva a proporção
 
 
         if (animal.getFoto() != null && !animal.getFoto().isBlank()) {
@@ -84,15 +95,14 @@ public class PerfilDoadorController {
 
         Label nome = new Label(animal.getNome());
 
-
-        Label resumo = new Label(animal.getEspecie().toString() + " • " + animal.getRaca().toUpperCase() +  " • "+ animal.getIdade() +"ANO(S)");
+        Label resumo = new Label(animal.getEspecie().toString() + " • " + animal.getRaca().toUpperCase() + " • " + animal.getIdade() + "ANO(S)");
 
         nome.setStyle(
                 "-fx-text-fill: #1e1e1e; -fx-font-size: 18; -fx-font-weight: bold;"
         );
 
         resumo.setStyle(
-                "-fx-text-fill: #7f8080; fx-font_size: 14;"
+                "-fx-text-fill: #7f8080; -fx-font-size: 14;"
         );
         VBox nomeEResumo = new VBox(7);
         nomeEResumo.setAlignment(Pos.CENTER_LEFT);
@@ -104,14 +114,11 @@ public class PerfilDoadorController {
         status.setStyle(
                 "-fx-background-color: #407480;" +
                         "-fx-background-radius: 20;" +
-                        "-fx-padding: 6 0 6 0;" +
+                        "-fx-padding: 6 6 6 6;" +
                         "-fx-text-fill: #e1e1e1;" +
                         "-fx-font-weight: bold;" +
                         "-fx-font-size: 13px;"
         );
-
-        status.setAlignment(Pos.CENTER);
-        status.setPrefSize(98, 32);
 
         botaoRemover.setStyle(
                 "-fx-background-color: #ad6b39;" +
@@ -130,7 +137,12 @@ public class PerfilDoadorController {
                         "-fx-font-weight: bold;" +
                         "-fx-cursor: hand;"
         );
-        cartao.getChildren().addAll(fotoView, nomeEResumo, status, botaoRemover, botaoEditar);
+        Region espaco = new Region();
+        HBox.setHgrow(espaco, Priority.ALWAYS);
+
+        cartao.getChildren().addAll(fotoView, nomeEResumo,espaco, status, botaoRemover, botaoEditar);
+
+
 
         return cartao;
     }
@@ -150,8 +162,8 @@ public class PerfilDoadorController {
             mensagemSemAnimais.setVisible(false);
             mensagemSemAnimais.setManaged(false);
         }
-        for(Animal animal: listaAnimais){
-            HBox cartaoAnimal=criarCartaoAnimal(animal);
+        for (Animal animal : listaAnimais) {
+            HBox cartaoAnimal = criarCartaoAnimal(animal);
 
             listaAnimaisPerfil.getChildren().add(cartaoAnimal);
         }

@@ -115,7 +115,7 @@
                               <Font name="System Bold" size="22.0" />
                            </font>
                         </Label>
-                        <Button fx:id="BotaoCadastrarAnimal" mnemonicParsing="false" onAction="#cadastrarAnimal" prefHeight="48.0" style="-fx-background-color: #ad6b39; -fx-background-radius: 8; -fx-border-radius: 8; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-cursor: hand;" text="+ Cadastrar animal pra doação">
+                        <Button fx:id="botaoCadastrarAnimal" mnemonicParsing="false" onAction="#cadastrarAnimal" prefHeight="48.0" style="-fx-background-color: #ad6b39; -fx-background-radius: 8; -fx-border-radius: 8; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-cursor: hand;" text="+ Cadastrar animal pra doação">
                            <font>
                               <Font name="System Bold" size="15.0" />
                            </font>
@@ -127,42 +127,13 @@
                   </HBox>
                   <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
                      <content>
-                        <VBox fx:id="ListaAnimaisPerfil" spacing="12.0" style="-fx-background-color: #FFFFFF;">
+                        <VBox fx:id="listaAnimaisPerfil" spacing="12.0" style="-fx-background-color: #FFFFFF;">
                            <children>
-                              <Label fx:id="MensagemSemAnimais" text="Você ainda não cadastrou nenhum animal." textFill="#7f8080">
+                              <Label fx:id="mensagemSemAnimais" text="Você ainda não cadastrou nenhum animal." textFill="#7f8080">
                                  <font>
                                     <Font size="15.0" />
                                  </font>
                               </Label>
-                              <HBox alignment="CENTER_LEFT" spacing="14.0" style="-fx-background-color: #e1e1e1; -fx-background-radius: 12;">
-                                 <padding>
-                                    <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
-                                 </padding>
-                                 <children>
-                                    <ImageView fitHeight="72.0" fitWidth="72.0" pickOnBounds="true" preserveRatio="true" />
-                                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                                       <children>
-                                          <Label text="Nome do animal" textFill="#1e1e1e">
-                                             <font>
-                                                <Font name="System Bold" size="18.0" />
-                                             </font>
-                                          </Label>
-                                          <Label text="Espécie • Raça • Idade" textFill="#7f8080">
-                                             <font>
-                                                <Font size="14.0" />
-                                             </font>
-                                          </Label>
-                                       </children>
-                                    </VBox>
-                                    <Label alignment="CENTER" prefHeight="32.0" prefWidth="98.0" style="-fx-background-color: #407480; -fx-background-radius: 20; -fx-padding: 6 0 6 0;" text="Disponível" textFill="#e1e1e1">
-                                       <font>
-                                          <Font name="System Bold" size="13.0" />
-                                       </font>
-                                    </Label>
-                                    <Button mnemonicParsing="false" style="-fx-background-color: #2C3E42; -fx-background-radius: 8; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-cursor: hand;" text="Editar" />
-                                    <Button mnemonicParsing="false" style="-fx-background-color: #ad6b39; -fx-background-radius: 8; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-cursor: hand;" text="Remover" />
-                                 </children>
-                              </HBox>
                            </children>
                         </VBox>
                      </content>
