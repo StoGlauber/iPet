@@ -111,6 +111,9 @@ public class CadastroAnimalController {
                         "fotos/animais"
                 );
 
+                Image image = new Image(arquivo.toURI().toString());
+                imgFoto.setImage(image);
+
                 Files.createDirectories(pastaDestino);
 
                 String nomeOriginal = arquivo.getName();
