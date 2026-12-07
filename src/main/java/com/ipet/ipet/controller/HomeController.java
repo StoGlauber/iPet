@@ -29,6 +29,8 @@ public class HomeController implements ComMenuUsuario {
     private TextField CampoPesquisa;
     @FXML
     private Button BotaoMenu;
+    @FXML
+    private Button AbrirPerfil;
 
     @FXML
     public void pesquisar() {
@@ -47,6 +49,42 @@ public class HomeController implements ComMenuUsuario {
 
     @FXML
     public void abrirPerfil() {
+        Usuario usuariologado = Sessao.getUsuarioLogado();
+
+        String tipo = usuariologado.getTipo();
+        String caminhoFXML;
+
+        if(tipo.equalsIgnoreCase("DOADOR")) {
+            caminhoFXML = "/com/ipet/ipet/view/perfil_doador.fxml";
+        } else if (tipo.equalsIgnoreCase("ADOTANTE")) {
+            caminhoFXML = "/com/ipet/ipet/view/perfil_adotante.fxml";
+
+        } else {
+
+            new Alert(
+                    Alert.AlertType.ERROR,
+                    "Tipo de usuário não reconhecido."
+            ).showAndWait();
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(caminhoFXML)
+            );
+
+            Parent raiz = loader.load();
+
+            AbrirPerfil.getScene().setRoot(raiz);
+
+        } catch (IOException e) {
+            new Alert(
+                    Alert.AlertType.ERROR,
+                    "Não foi possível abrir o perfil: " + e.getMessage()
+            ).showAndWait();
+
+            e.printStackTrace();
+        }
     }
 
     private void carregarLista(String busca) {

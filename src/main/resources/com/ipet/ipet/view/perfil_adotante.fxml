@@ -141,22 +141,22 @@
                                           <ImageView fx:id="ImagemAnimalSolicitado" fitHeight="115.0" fitWidth="115.0" pickOnBounds="true" preserveRatio="true" />
                                           <VBox alignment="CENTER_LEFT" spacing="6.0">
                                              <children>
-                                                <Label text="Nome do animal" textFill="#1e1e1e">
+                                                <Label style="-fx-text-fill: #1e1e1e;" text="Nome do animal" textFill="#1e1e1e">
                                                    <font>
                                                       <Font name="System Bold" size="23.0" />
                                                    </font>
                                                 </Label>
-                                                <Label text="Doador: Nome do doador" textFill="#7f8080">
+                                                <Label style="-fx-text-fill: #7f8080;" text="Doador: Nome do doador" textFill="#7f8080">
                                                    <font>
                                                       <Font size="16.0" />
                                                    </font>
                                                 </Label>
-                                                <Label text="usuario@gmail.com" textFill="#7f8080">
+                                                <Label style="-fx-text-fill: #7f8080;" text="usuario@gmail.com" textFill="#7f8080">
                                                    <font>
                                                       <Font size="16.0" />
                                                    </font>
                                                 </Label>
-                                                <Label text="Cidade: Nome da cidade" textFill="#7f8080">
+                                                <Label style="-fx-text-fill: #7f8080;" text="Cidade: Nome da cidade" textFill="#7f8080">
                                                    <font>
                                                       <Font size="16.0" />
                                                    </font>
@@ -164,7 +164,7 @@
                                              </children>
                                           </VBox>
                                           <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-                                          <Label style="-fx-background-color: #f3cec2; -fx-background-radius: 20;" text="PENDENTE" textFill="#ed592b">
+                                          <Label style="-fx-background-color: #f3cec2; -fx-background-radius: 20; -fx-text-fill: ed592b;" text="PENDENTE" textFill="#ed592b">
                                              <font>
                                                 <Font name="System Bold" size="12.0" />
                                              </font>
@@ -177,7 +177,7 @@
                                     <Separator prefWidth="200.0" />
                                     <HBox fx:id="LinhaInferior" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                                        <children>
-                                          <Label text="Solicitado em 08/12/2026" textFill="#7f8080">
+                                          <Label style="-fx-text-fill: #7f8080;" text="Solicitado em 08/12/2026" textFill="#7f8080">
                                              <font>
                                                 <Font size="14.0" />
                                              </font>
