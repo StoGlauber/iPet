@@ -73,10 +73,14 @@ public class PerfilDoadorController {
 
 
 
-        Image foto = new Image(animal.getFoto());
+        if (animal.getFoto() != null && !animal.getFoto().isBlank()) {
+            File arquivo = new File(animal.getFoto());
+            if (arquivo.exists()) {
+                Image foto = new Image(arquivo.toURI().toString());
+                fotoView.setImage(foto);
+            }
+        }
 
-
-        fotoView.setImage(foto);
 
         Label nome = new Label(animal.getNome());
 
