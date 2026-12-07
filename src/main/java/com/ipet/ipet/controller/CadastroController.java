@@ -114,7 +114,7 @@ public class CadastroController {
                 return;
             }
 
-            String foto = arquivoFoto != null ? copiarFoto(arquivoFoto) : "";
+            String foto = arquivoFoto != null ? copiarFoto(arquivoFoto) : "fotos/usuario/dyn-633c410bf35a53d7c59ca706d38a6e58.png";
 
             Usuario u = tipo.equals("DOADOR")
                     ? new UsuarioDoador(nome, 0, cidade, estado, email, senha, foto)
