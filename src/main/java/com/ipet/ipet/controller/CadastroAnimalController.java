@@ -5,6 +5,7 @@ import com.ipet.ipet.dao.AnimaisDAO;
 import com.ipet.ipet.model.Animal;
 import com.ipet.ipet.model.Especie;
 import com.ipet.ipet.model.StatusAnimal;
+import com.ipet.ipet.util.Sessao;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -107,7 +108,7 @@ public class CadastroAnimalController {
             try {
 
                 Path pastaDestino = Path.of(
-                        "src/main/resources/com/ipet/ipet/imagens"
+                        "fotos/animais"
                 );
 
                 Files.createDirectories(pastaDestino);
@@ -128,7 +129,7 @@ public class CadastroAnimalController {
                         StandardCopyOption.REPLACE_EXISTING
                 );
 
-                caminhoFoto = nomeArquivo;
+                caminhoFoto = "fotos/animais/" + nomeArquivo;
 
                 Image imagem = new Image(destino.toUri().toString());
 
@@ -157,6 +158,7 @@ public class CadastroAnimalController {
         String porte = campoPorte.getValue();
         String sexo = campoSexo.getValue();
         String descricao = campoDescricao.getText();
+        int idDoador = Sessao.getUsuarioLogado().getId();
 
         if (nome.isBlank() ||
                 idadeTexto.isBlank() ||
@@ -202,7 +204,7 @@ public class CadastroAnimalController {
                     0,
                     especie,
                     raca,
-                    0,
+                    idDoador,
                     porte,
                     sexo,
                     StatusAnimal.DISPONIVEL,

@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<TabPane prefHeight="646.0" prefWidth="900.0" style="-fx-background-color: #FFFFFF;" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ipet.ipet.controller.PerfilDoadorController">
+<TabPane prefHeight="646.0" prefWidth="900.0" style="-fx-background-color: #FFFFFF;" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ipet.ipet.controller.PerfilDoadorController">
    <tabs>
       <Tab text="Perfil">
          <content>
@@ -171,24 +177,24 @@
                                     <ImageView fitHeight="72.0" fitWidth="72.0" pickOnBounds="true" preserveRatio="true" />
                                     <VBox spacing="4.0" HBox.hgrow="ALWAYS">
                                        <children>
-                                          <Label text="Nome do interessado" textFill="#1e1e1e">
+                                          <Label style="-fx-text-fill: #1e1e1e;" text="Nome do interessado" textFill="#1e1e1e">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
                                           </Label>
-                                          <Label text="Quer adotar: Nome do animal" textFill="#7f8080">
+                                          <Label style="-fx-text-fill: #7f8080;" text="Quer adotar: Nome do animal" textFill="#7f8080">
                                              <font>
                                                 <Font size="14.0" />
                                              </font>
                                           </Label>
-                                          <Label text="Cidade • usuario@gmail.com" textFill="#7f8080">
+                                          <Label style="-fx-text-fill: #7f8080;" text="Cidade • usuario@gmail.com" textFill="#7f8080">
                                              <font>
                                                 <Font size="13.0" />
                                              </font>
                                           </Label>
                                        </children>
                                     </VBox>
-                                    <Label alignment="CENTER" prefWidth="110.0" style="-fx-background-color: #ad6b39; -fx-background-radius: 20; -fx-padding: 6 0 6 0;" text="Pendente" textFill="#e1e1e1">
+                                    <Label alignment="CENTER" prefWidth="110.0" style="-fx-background-color: #ad6b39; -fx-background-radius: 20; -fx-padding: 6 0 6 0;" text="Pendente" textFill="WHITE">
                                        <font>
                                           <Font name="System Bold" size="13.0" />
                                        </font>
