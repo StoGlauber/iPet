@@ -140,7 +140,12 @@ public class CadastroController {
         seletor.getExtensionFilters().add(
                 new FileChooser.ExtensionFilter("Imagens", "*.png", "*.jpg", "*.jpeg"));
         arquivoFoto = seletor.showOpenDialog(txtNome.getScene().getWindow());
+        if(arquivoFoto.toURI().toString() != null && !arquivoFoto.toURI().toString().isBlank()) {
+            Image image = new Image(arquivoFoto.toURI().toString());
+            imgFoto.setImage(image);
+        }
     }
+
 
     private String copiarFoto(File origem) throws IOException {
         File pasta = new File("fotos", "usuario");
