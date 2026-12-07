@@ -1,17 +1,22 @@
 package com.ipet.ipet.controller;
+
 import com.ipet.ipet.dao.UsuariosDAO;
 import com.ipet.ipet.model.Animal;
+import com.ipet.ipet.model.Interesse;
 import com.ipet.ipet.model.Usuario;
+import com.ipet.ipet.model.UsuarioAdotante;
 import com.ipet.ipet.util.ComMenuUsuario;
+import com.ipet.ipet.util.Sessao;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextInputDialog;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
+import com.ipet.ipet.dao.InteressesDAO;
 import java.io.File;
 import java.io.IOException;
 import java.util.Optional;
@@ -44,10 +49,15 @@ public class DetalheAnimalController implements ComMenuUsuario {
     private Button BotaoVoltar;
     @FXML
     private Button BotaoMenu;
+    @FXML
+    private Button BotaoInteresse;
+    @FXML
+    private Animal animalAtual;
 
     @FXML
     public void initialize() {
         BotaoVoltar.setOnAction(e -> voltar());
+        BotaoInteresse.setOnAction(e -> enviarInteresse());
     }
 
     private void voltar() {
@@ -78,6 +88,8 @@ public class DetalheAnimalController implements ComMenuUsuario {
     }
 
     public void setAnimal(Animal animal) {
+        animalAtual = animal;
+        BotaoInteresse.setDisable(!animal.estaDisponivel());
         NomeAnimal.setText(animal.getNome());
         StatusAnimal.setText(animal.estaDisponivel() ? "Disponível para adoção" : "Já adotado");
         EspecieAnimal.setText("ESPÉCIE: " + animal.getEspecie());
@@ -104,6 +116,42 @@ public class DetalheAnimalController implements ComMenuUsuario {
             NomeDoador.setText("Doador não encontrado");
             LocalDoador.setText("");
         }
+    }
+
+    private void enviarInteresse() {
+        Usuario logado = Sessao.getUsuarioLogado();
+        if (!(logado instanceof UsuarioAdotante)) {
+            mostrarAviso("Apenas adotantes podem solicitar a adoção.");
+            return;
+        }
+        if (!animalAtual.estaDisponivel()) {
+            mostrarAviso("Este animal já foi adotado.");
+            return;
+        }
+        try {
+            if (InteressesDAO.existePendente(animalAtual.getIdAnimal(), logado.getId())) {
+                mostrarAviso("Você já tem uma solicitação pendente para este animal.");
+                return;
+            }
+            TextInputDialog dialogo = new TextInputDialog();
+            dialogo.setHeaderText("Mensagem para o doador (opcional)");
+            Optional<String> mensagem = dialogo.showAndWait();
+            if (!mensagem.isPresent()) {
+                return;
+            }
+            Interesse interesse = new Interesse(animalAtual.getIdAnimal(), logado.getId(), animalAtual.getIdDoador(), mensagem.get());
+            InteressesDAO.inserir(interesse);
+            mostrarAviso("Solicitação enviada!");
+        } catch (IOException e) {
+            mostrarAviso("Não foi possível enviar a solicitação.");
+        }
+    }
+
+    private void mostrarAviso(String texto) {
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setHeaderText(null);
+        alerta.setContentText(texto);
+        alerta.showAndWait();
     }
 
 

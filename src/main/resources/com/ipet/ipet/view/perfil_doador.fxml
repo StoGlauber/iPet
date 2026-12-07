@@ -144,65 +144,7 @@
       </Tab>
       <Tab text="Solicitações">
          <content>
-            <VBox spacing="12.0" style="-fx-background-color: #FFFFFF;">
-               <padding>
-                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-               </padding>
-               <children>
-                  <Label text="Solicitações de adoção" textFill="#2c3e42">
-                     <font>
-                        <Font name="System Bold" size="22.0" />
-                     </font>
-                  </Label>
-                  <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
-                     <content>
-                        <VBox fx:id="ListaSolicitacoesPerfil" spacing="12.0" style="-fx-background-color: #FFFFFF;">
-                           <children>
-                              <Label fx:id="MensagemSemSolicitacoes" text="Nenhuma solicitação recebida até agora." textFill="#7f8080">
-                                 <font>
-                                    <Font size="15.0" />
-                                 </font>
-                              </Label>
-                              <HBox alignment="CENTER_LEFT" spacing="14.0" style="-fx-background-color: #e1e1e1; -fx-background-radius: 12;">
-                                 <padding>
-                                    <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
-                                 </padding>
-                                 <children>
-                                    <ImageView fitHeight="72.0" fitWidth="72.0" pickOnBounds="true" preserveRatio="true" />
-                                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                                       <children>
-                                          <Label style="-fx-text-fill: #1e1e1e;" text="Nome do interessado" textFill="#1e1e1e">
-                                             <font>
-                                                <Font name="System Bold" size="18.0" />
-                                             </font>
-                                          </Label>
-                                          <Label style="-fx-text-fill: #7f8080;" text="Quer adotar: Nome do animal" textFill="#7f8080">
-                                             <font>
-                                                <Font size="14.0" />
-                                             </font>
-                                          </Label>
-                                          <Label style="-fx-text-fill: #7f8080;" text="Cidade • usuario@gmail.com" textFill="#7f8080">
-                                             <font>
-                                                <Font size="13.0" />
-                                             </font>
-                                          </Label>
-                                       </children>
-                                    </VBox>
-                                    <Label alignment="CENTER" prefWidth="110.0" style="-fx-background-color: #ad6b39; -fx-background-radius: 20; -fx-padding: 6 0 6 0;" text="Pendente" textFill="WHITE">
-                                       <font>
-                                          <Font name="System Bold" size="13.0" />
-                                       </font>
-                                    </Label>
-                                    <Button mnemonicParsing="false" style="-fx-background-color: #407480; -fx-background-radius: 8; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-cursor: hand;" text="Aceitar" />
-                                    <Button mnemonicParsing="false" style="-fx-background-color: #2C3E42; -fx-background-radius: 8; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-cursor: hand;" text="Recusar" />
-                                 </children>
-                              </HBox>
-                           </children>
-                        </VBox>
-                     </content>
-                  </ScrollPane>
-               </children>
-            </VBox>
+            <fx:include source="solicitacoes_doador.fxml" />
          </content>
       </Tab>
    </tabs>

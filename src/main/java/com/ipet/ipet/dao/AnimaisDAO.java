@@ -2,11 +2,13 @@ package com.ipet.ipet.dao;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Optional;
+import java.util.Iterator;
 import java.util.stream.Collectors;
 
 import com.ipet.ipet.model.Animal;
 import com.ipet.ipet.model.StatusAnimal;
 import com.ipet.ipet.model.Especie;
+import com.ipet.ipet.model.Usuario;
 
 public class AnimaisDAO {
     private static final File ARQUIVO = new File("dados", "animais.csv");
@@ -99,7 +101,7 @@ public class AnimaisDAO {
         salvar(lista,ARQUIVO);
     }
 
-    public static void removerAnimal(int idAnimal) throws IOException{
+    public void remover(int idAnimal) throws IOException{
         ArrayList<Animal> lista = carregarAnimal();
         lista.removeIf(a -> a.getIdAnimal() == idAnimal);
         salvar(lista, ARQUIVO);

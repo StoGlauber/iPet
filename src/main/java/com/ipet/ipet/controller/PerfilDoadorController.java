@@ -39,6 +39,8 @@ public class PerfilDoadorController {
     @FXML
     private Label mensagemSemAnimais;
 
+
+
     private ArrayList<Animal> listaAnimais = new ArrayList<>();
 
     @FXML
