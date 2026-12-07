@@ -22,6 +22,12 @@ public class HelloApplication extends Application {
         Scene scene = new Scene(fxmlLoader.load());
 
         stage.setTitle("iPet");
+        if (new File("fotos/caramelo icon.svg").exists()) {
+            File arquivo = new File("fotos/caramelo icon.svg");
+            Image iconApp = new Image(arquivo.toURI().toString());
+            stage.getIcons().add(iconApp);
+        }
+
         stage.setScene(scene);
         stage.show();
     }
