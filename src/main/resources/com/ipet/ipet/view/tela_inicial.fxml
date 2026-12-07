@@ -11,13 +11,11 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="TelaPrincipal" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="646.0" prefWidth="900.0" style="-fx-background-color: #DEDEDE;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ipet.ipet.controller.HomeController">
+<BorderPane fx:id="TelaPrincipal" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="646.0" prefWidth="900.0" style="-fx-background-color: #DEDEDE;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ipet.ipet.controller.HomeController">
     <top>
         <BorderPane fx:id="BarraSuperior" maxHeight="46.0" minHeight="45.0" prefHeight="45.0" prefWidth="927.0" style="-fx-background-color: #202020;" BorderPane.alignment="CENTER">
             <left>
@@ -39,7 +37,7 @@
                         <Insets right="18.0" />
                     </padding>
                     <children>
-                  <Button fx:id="AbrirPerfil" onAction="#abrirPerfil" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-padding: 0;">
+                  <Button fx:id="AbrirPerfil" mnemonicParsing="false" onAction="#abrirPerfil" style="-fx-background-color: transparent; -fx-padding: 0;">
                      <graphic>
                         <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -81,23 +79,22 @@
                                 <Insets bottom="5.0" left="12.0" right="12.0" />
                             </VBox.margin>
                             <children>
-                                <HBox fx:id="AreaCarrossel" alignment="CENTER" maxWidth="1.7976931348623157E308" minHeight="320.0" prefHeight="320.0">
-                                    <children>
-                                        <Pane fx:id="PaneEsquerdo" maxWidth="30.0" minWidth="30.0" prefHeight="320.0" prefWidth="30.0" />
-                                        <StackPane fx:id="PaneImagemDestaque" alignment="CENTER" prefHeight="320.0" prefWidth="1184.0" style="-fx-background-color: #202020; -fx-background-radius: 14;" HBox.hgrow="ALWAYS">
-                                            <clip>
-                                                <Rectangle arcHeight="28.0" arcWidth="28.0" height="320.0" width="810.4" />
-                                            </clip>
-                                            <children>
-                                                <ImageView fx:id="ImagemDestaque" fitHeight="320.0" fitWidth="542.0" pickOnBounds="true" preserveRatio="true">
-                                                    <image>
-                                                        <Image url="@../imagens/beautiful-pet-portrait-small-dog-cat.jpg" />
-                                                    </image>
-                                                </ImageView>
-                                            </children>
-                                        </StackPane>
-                                        <Pane fx:id="PaneDireito" maxWidth="30.0" minWidth="30.0" prefHeight="320.0" prefWidth="33.0" />
-                                    </children>
+                                <HBox fx:id="AreaCarrossel" alignment="CENTER" maxWidth="1.7976931348623157E308" minHeight="320.0" prefHeight="320.0" prefWidth="898.0">
+                           <children>
+                              <StackPane focusTraversable="true" prefHeight="320.0" prefWidth="810.0" style="-fx-background-radius: 20; -fx-background-color: black;">
+                                 <children>
+                                    <StackPane focusTraversable="true" prefHeight="320.0" prefWidth="810.0" style="-fx-background-radius: 20; -fx-background-color: black;">
+                                       <children>
+                                          <ImageView fitHeight="320.0" fitWidth="725.0" pickOnBounds="true" smooth="false">
+                                             <image>
+                                                <Image url="@../imagens/group-portrait-adorable-puppies.jpg" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </StackPane>
+                                 </children>
+                              </StackPane>
+                           </children>
                                 </HBox>
                             </children>
                         </StackPane>
