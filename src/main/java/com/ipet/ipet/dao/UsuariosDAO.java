@@ -76,7 +76,7 @@ public class UsuariosDAO {
         }
     }
 
-    public String limpar(String texto) {
+    public static String limpar(String texto) {
         if(texto == null) return "";
         return texto.replace(";", ",").replace("\r", " ").replace("\n", " ");
     }
