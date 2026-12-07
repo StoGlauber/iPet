@@ -11,6 +11,7 @@ public class Interesse {
     private StatusSolicitacao status;
     private String mensagem;// Opicional para o adotante.
     private LocalDateTime dataResposta;
+    private LocalDateTime dataSolicitacao;
 
     public Interesse(int idAnimal, int idAdotante, int idDoador, String mensagem) {
         this.idAnimal = idAnimal;
@@ -18,15 +19,17 @@ public class Interesse {
         this.idDoador = idDoador;
         this.mensagem = mensagem;
         this.status = StatusSolicitacao.PENDENTE;
+        this.dataSolicitacao = LocalDateTime.now();
     }
 
-    public Interesse(int id, int idAnimal, int idAdotante, int idDoador, StatusSolicitacao status, String mensagem, LocalDateTime dataResposta) {
+    public Interesse(int id, int idAnimal, int idAdotante, int idDoador, StatusSolicitacao status, String mensagem, LocalDateTime dataSolicitacao, LocalDateTime dataResposta) {
         this.id = id;
         this.idAnimal = idAnimal;
         this.idAdotante = idAdotante;
         this.idDoador = idDoador;
         this.status = status;
         this.mensagem = mensagem;
+        this.dataSolicitacao = dataSolicitacao;
         this.dataResposta = dataResposta;
     }
 
@@ -76,6 +79,10 @@ public class Interesse {
 
     public LocalDateTime getDataResposta() {
         return dataResposta;
+    }
+
+    public LocalDateTime getDataSolicitacao() {
+        return dataSolicitacao;
     }
 
     @Override
