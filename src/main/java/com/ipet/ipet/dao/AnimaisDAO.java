@@ -101,7 +101,7 @@ public class AnimaisDAO {
         salvar(lista,ARQUIVO);
     }
 
-    public void remover(int idAnimal) throws IOException{
+    public static void removerAnimal(int idAnimal) throws IOException{
         ArrayList<Animal> lista = carregarAnimal();
         lista.removeIf(a -> a.getIdAnimal() == idAnimal);
         salvar(lista, ARQUIVO);
