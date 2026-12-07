@@ -112,6 +112,13 @@ public class PerfilDoadorController {
 
         Label status = new Label(animal.getStatus().toString());
 
+        botaoRemover.setOnAction(event -> {
+            try {
+                AnimaisDAO.removerAnimal(animal.getIdAnimal());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
         status.setStyle(
                 "-fx-background-color: #407480;" +
                         "-fx-background-radius: 20;" +
