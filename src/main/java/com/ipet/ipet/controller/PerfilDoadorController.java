@@ -120,5 +120,26 @@ public class PerfilDoadorController {
         return cartao;
     }
 
+    public void listarCartoes() throws IOException {
+        Usuario usuarioLogado = Sessao.getUsuarioLogado();
+        if (usuarioLogado != null) {
+            listaAnimais = AnimaisDAO.listarPorDoador(usuarioLogado.getId());
+        } else {
+            listaAnimais = new ArrayList<>();
+        }
+
+        if (listaAnimais.isEmpty()) {
+            mensagemSemAnimais.setVisible(true);
+            mensagemSemAnimais.setManaged(true);
+        } else {
+            mensagemSemAnimais.setVisible(false);
+            mensagemSemAnimais.setManaged(false);
+        }
+        for(Animal animal: listaAnimais){
+            HBox cartaoAnimal=criarCartaoAnimal(animal);
+
+            listaAnimaisPerfil.getChildren().add(cartaoAnimal);
+        }
+    }
 
 }
