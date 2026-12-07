@@ -44,11 +44,12 @@ public class InteressesDAO {
                     int idDoador = Integer.parseInt(campos[3]);
                     StatusSolicitacao status = StatusSolicitacao.valueOf(campos[4]);
                     String mensagem = campos[5].trim();
+                    LocalDateTime dataSolicitacao = LocalDateTime.parse(campos[6]);
                     LocalDateTime dataResposta = null;
-                    if (!campos[6].isBlank()) {
-                        dataResposta = LocalDateTime.parse(campos[6]);
+                    if (!campos[7].isBlank()) {
+                        dataResposta = LocalDateTime.parse(campos[7]);
                     }
-                    lista.add(new Interesse(id, idAnimal, idAdotante, idDoador, status, mensagem, dataResposta));
+                    lista.add(new Interesse(id, idAnimal, idAdotante, idDoador, status, mensagem, dataSolicitacao, dataResposta));
                 } catch (NumberFormatException | ArrayIndexOutOfBoundsException ex) {
                     System.out.println("Linha " + numeroLinha + " inválida");
                 }
@@ -65,11 +66,11 @@ public class InteressesDAO {
     public static void salvar(ArrayList<Interesse> lista, File arquivo) throws IOException {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(arquivo))) {
             for (Interesse i : lista) {
-                String data = "";
+                String dataResposta = "";
                 if (i.getDataResposta() != null) {
-                    data = i.getDataResposta().toString();
+                    dataResposta = i.getDataResposta().toString();
                 }
-                bw.write(i.getId() + ";" + i.getIdAnimal() + ";" + i.getIdAdotante() + ";" + i.getIdDoador() + ";" + i.getStatus().name() + ";" + limpar(i.getMensagem()) + ";" + data);
+                bw.write(i.getId() + ";" + i.getIdAnimal() + ";" + i.getIdAdotante() + ";" + i.getIdDoador() + ";" + i.getStatus().name() + ";" + limpar(i.getMensagem()) + ";" + i.getDataSolicitacao().toString() + ";" + dataResposta);
                 bw.newLine();
             }
         }
