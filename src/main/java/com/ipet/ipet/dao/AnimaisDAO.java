@@ -119,7 +119,7 @@ public class AnimaisDAO {
         return carregarAnimal().stream().filter(Animal::estaDisponivel).collect(Collectors.toCollection(ArrayList::new));
     }
 
-    public ArrayList<Animal> listarPorDoador(int doadorId) throws IOException {
+    public static ArrayList<Animal> listarPorDoador(int doadorId) throws IOException {
         return carregarAnimal().stream().filter(a -> a.getIdDoador() == doadorId).collect(Collectors.toCollection(ArrayList::new));
     }
 
