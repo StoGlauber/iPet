@@ -27,6 +27,7 @@
                         <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                      </padding>
                      <children>
+                        <Button fx:id="BotaoVoltar" mnemonicParsing="false" style="-fx-background-color: #CECECE; -fx-background-radius: 18; -fx-text-fill: #31464A; -fx-font-size: 13px; -fx-padding: 6 16 6 16; -fx-cursor: hand;" text="← Voltar" />
                         <VBox alignment="TOP_CENTER" prefWidth="520.0" spacing="12.0" style="-fx-background-color: #2C3E42; -fx-background-radius: 22;">
                            <padding>
                               <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
