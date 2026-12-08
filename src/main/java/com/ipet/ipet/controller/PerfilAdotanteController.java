@@ -1,6 +1,7 @@
 package com.ipet.ipet.controller;
 
 import com.ipet.ipet.model.Usuario;
+import com.ipet.ipet.util.ComMenuUsuario;
 import com.ipet.ipet.util.Sessao;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -14,7 +15,7 @@ import javafx.scene.image.ImageView;
 import java.io.File;
 import java.io.IOException;
 
-public class PerfilAdotanteController {
+public class PerfilAdotanteController implements ComMenuUsuario {
     @FXML
     private Label nomeDoUsuarioPerfil;
     @FXML
@@ -28,6 +29,18 @@ public class PerfilAdotanteController {
     @FXML
     private Button BotaoVoltar;
 
+    @FXML
+    private Button botaoSair;
+
+    @Override
+    public Button getBotaoMenu() {
+        return botaoSair;
+    }
+
+    @FXML
+    public void sair() {
+        deslogar();
+    }
 
     public void listarDadosUsuarioPerfil(){
         Usuario usuarioLogado = Sessao.getUsuarioLogado();

@@ -95,6 +95,11 @@
                               </VBox>
                            </children>
                         </VBox>
+                        <Button fx:id="botaoSair" mnemonicParsing="false" onAction="#sair" maxWidth="1.7976931348623157E308" prefHeight="40.0" style="-fx-background-color: #ad6b39; -fx-background-radius: 8; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-cursor: hand;" text="Sair">
+                           <font>
+                              <Font name="System Bold" size="15.0" />
+                           </font>
+                        </Button>
                      </children>
                   </VBox>
                </children>

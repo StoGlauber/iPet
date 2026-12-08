@@ -4,6 +4,7 @@ import com.ipet.ipet.dao.AnimaisDAO;
 import com.ipet.ipet.dao.UsuariosDAO;
 import com.ipet.ipet.model.Animal;
 import com.ipet.ipet.model.Usuario;
+import com.ipet.ipet.util.ComMenuUsuario;
 import com.ipet.ipet.util.Sessao;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -27,7 +28,7 @@ import java.net.URL;
 import java.util.ArrayList;
 
 
-public class PerfilDoadorController {
+public class PerfilDoadorController implements ComMenuUsuario {
 
     @FXML
     private Button botaoCadastrarAnimal;
@@ -38,6 +39,18 @@ public class PerfilDoadorController {
     @FXML
     private Label mensagemSemAnimais;
 
+    @FXML
+    private Button botaoSair;
+
+    @Override
+    public Button getBotaoMenu() {
+        return botaoSair;
+    }
+
+    @FXML
+    public void sair() {
+        deslogar();
+    }
 
 
     private ArrayList<Animal> listaAnimais = new ArrayList<>();
