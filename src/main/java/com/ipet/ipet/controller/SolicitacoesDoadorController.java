@@ -2,10 +2,7 @@ package com.ipet.ipet.controller;
 
 import com.ipet.ipet.dao.AnimaisDAO;
 import com.ipet.ipet.dao.InteressesDAO;
-import com.ipet.ipet.model.Animal;
-import com.ipet.ipet.model.Interesse;
-import com.ipet.ipet.model.StatusAnimal;
-import com.ipet.ipet.model.Usuario;
+import com.ipet.ipet.model.*;
 import com.ipet.ipet.util.CartaoSolicitacao;
 import com.ipet.ipet.util.Sessao;
 import javafx.fxml.FXML;
@@ -91,5 +88,13 @@ public class SolicitacoesDoadorController {
         } catch (IOException e) {
             mostrarErro("Não foi possível atualizar o perfil.");
         }
+    }
+
+    private Interesse buscarPendente(Interesse interesse) throws IOException {
+        Optional<Interesse> atual = InteressesDAO.buscarPorId(interesse.getId());
+        if (atual.isPresent() && atual.get().getStatus() == StatusSolicitacao.PENDENTE) {
+            return atual.get();
+        }
+        return null;
     }
 }

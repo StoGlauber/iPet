@@ -120,5 +120,10 @@ public class InteressesDAO {
         }
         salvar(lista, ARQUIVO);
     }
+    public static void removerPorAnimal(int idAnimal) throws IOException {
+        ArrayList<Interesse> lista = carregarInteresse();
+        lista.removeIf(i -> i.getIdAnimal() == idAnimal);
+        salvar(lista, ARQUIVO);
+    }
 }
 
