@@ -119,6 +119,8 @@ public class PerfilDoadorController {
         botaoRemover.setOnAction(event -> {
             try {
                 AnimaisDAO.removerAnimal(animal.getIdAnimal());
+                listaAnimaisPerfil.getChildren().clear();
+                listarCartoes();
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
