@@ -43,6 +43,9 @@ public class CartaoSolicitado extends VBox {
         linhaSuperior.getChildren().addAll(criarFoto(animal), criarTextos(animal, doador), espaco, criarStatus(interesse));
 
         getChildren().addAll(linhaSuperior, new Separator(), criarLinhaInferior(interesse, aoCancelar));
+        if (interesse.getStatus() == StatusSolicitacao.APROVADA) {
+            getChildren().add(criarAviso(interesse, doador));
+        }
     }
 
     private Animal buscarAnimal(int idAnimal) {
@@ -142,5 +145,25 @@ public class CartaoSolicitado extends VBox {
             linha.getChildren().add(botaoCancelar);
         }
         return linha;
+    }
+    private Label criarAviso(Interesse interesse, Usuario doador) {
+        Label aviso = new Label();
+        String fundo = "#f3cec2";
+        String texto = "#ed592b";
+        if (interesse.getStatus() == StatusSolicitacao.APROVADA) {
+            String email = "e-mail não encontrado";
+            if (doador != null) {
+                email = doador.getEmail();
+            }
+            aviso.setText("Sua solicitação foi aprovada! Entre em contato com o doador pelo e-mail: " + email);
+            fundo = "#c9e7d2";
+            texto = "#2e7d4f";
+        } else {
+            aviso.setText("Sua solicitação foi recusada.");
+        }
+        aviso.setWrapText(true);
+        aviso.setMaxWidth(Double.MAX_VALUE);
+        aviso.setStyle("-fx-background-color: " + fundo + "; -fx-background-radius: 12; -fx-text-fill: " + texto + "; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 10 12 10 12;");
+        return aviso;
     }
 }

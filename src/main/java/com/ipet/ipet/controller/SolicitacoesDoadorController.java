@@ -9,8 +9,10 @@ import com.ipet.ipet.model.Usuario;
 import com.ipet.ipet.util.CartaoSolicitacao;
 import com.ipet.ipet.util.Sessao;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.TabPane;
 import javafx.scene.layout.VBox;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -52,7 +54,7 @@ public class SolicitacoesDoadorController {
         try {
             interesse.recusar();
             InteressesDAO.atualizar(interesse);
-            listarCartoes();
+            recarregarPerfil();
         } catch (IOException e) {
             mostrarErro("Não foi possível recusar a solicitação.");
         }
@@ -68,7 +70,7 @@ public class SolicitacoesDoadorController {
                 animal.get().setStatus(StatusAnimal.ADOTADO);
                 new AnimaisDAO().atualizar(animal.get());
             }
-            listarCartoes();
+            recarregarPerfil();
         } catch (IOException e) {
             mostrarErro("Não foi possível aceitar a solicitação.");
         }
@@ -79,5 +81,15 @@ public class SolicitacoesDoadorController {
         alerta.setHeaderText(null);
         alerta.setContentText(texto);
         alerta.showAndWait();
+    }
+    private void recarregarPerfil() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/ipet/ipet/view/perfil_doador.fxml"));
+            TabPane raiz = loader.load();
+            raiz.getSelectionModel().select(2);
+            listaSolicitacoes.getScene().setRoot(raiz);
+        } catch (IOException e) {
+            mostrarErro("Não foi possível atualizar o perfil.");
+        }
     }
 }

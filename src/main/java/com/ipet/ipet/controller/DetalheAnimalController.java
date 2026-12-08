@@ -85,6 +85,23 @@ public class DetalheAnimalController implements ComMenuUsuario {
 
     @FXML
     public void abrirPerfil() {
+        Usuario logado = Sessao.getUsuarioLogado();
+        String caminhoFXML;
+        if (logado.getTipo().equalsIgnoreCase("DOADOR")) {
+            caminhoFXML = "/com/ipet/ipet/view/perfil_doador.fxml";
+        } else {
+            caminhoFXML = "/com/ipet/ipet/view/perfil_adotante.fxml";
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(caminhoFXML));
+            Parent raiz = loader.load();
+            BotaoVoltar.getScene().setRoot(raiz);
+        } catch (IOException e) {
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setHeaderText(null);
+            alerta.setContentText("Não foi possível abrir o perfil.");
+            alerta.showAndWait();
+        }
     }
 
     public void setAnimal(Animal animal) {

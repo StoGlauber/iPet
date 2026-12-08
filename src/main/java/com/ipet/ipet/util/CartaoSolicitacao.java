@@ -43,6 +43,7 @@ public class CartaoSolicitacao extends HBox {
         if (interesse.getStatus() == StatusSolicitacao.PENDENTE) {
             getChildren().addAll(criarBotao("Aceitar", "#407480", aoAceitar), criarBotao("Recusar", "#2C3E42", aoRecusar));
         }
+
     }
 
     private Usuario buscarAdotante(int idAdotante) {
@@ -122,4 +123,6 @@ public class CartaoSolicitacao extends HBox {
         botao.setOnAction(acao);
         return botao;
     }
+
+
 }
