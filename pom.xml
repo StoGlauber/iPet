@@ -69,7 +69,33 @@
         <version>0.0.8</version>
         <configuration>
           <mainClass>com.ipet.ipet/com.ipet.ipet.HelloApplication</mainClass>
+          <launcher>ipet</launcher>
+          <jlinkImageName>ipet-image</jlinkImageName>
+          <jlinkZipName>ipet-zip</jlinkZipName>
         </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <version>2.6</version>
+        <executions>
+          <execution>
+            <id>copiar-dados</id>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/ipet-image/bin/dados</outputDirectory>
+              <resources>
+                <resource>
+                  <directory>${project.basedir}/dados</directory>
+                  <filtering>false</filtering>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
 
     </plugins>

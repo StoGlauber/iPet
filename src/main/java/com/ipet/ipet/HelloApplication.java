@@ -1,4 +1,3 @@
-
 package com.ipet.ipet;
 
 import com.ipet.ipet.dao.InteressesDAO;
@@ -7,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import com.ipet.ipet.dao.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -20,6 +20,9 @@ public class HelloApplication extends Application {
                         "/com/ipet/ipet/view/tela_de_login.fxml"
                 )
         );
+        AnimaisDAO.iniciarAnimalCSV();
+        UsuariosDAO.iniciarUsuariosCSV();
+        InteressesDAO.iniciarInteressesCSV();
 
         Scene scene = new Scene(fxmlLoader.load());
 

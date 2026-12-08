@@ -46,26 +46,24 @@ public class AnimaisDAO {
         return listaAnimais;
     }
 
-    public static void iniciarAnimalCSV(){
-        //bloco responsável por conferir se a pasta de persistencia exista
-        //e caso não exista, cria a pasta dados e os arquivos usuários.csv e animais.csv
+    public static void iniciarAnimalCSV() {
         File dados = new File("dados");
-        File usuariosCSV = new File(dados, "usuarios.csv");
         File animaisCSV = new File(dados, "animais.csv");
 
-        System.out.println("A pasta existe?  " + dados.exists());
-        if(!dados.exists()){
-            dados.mkdir();
-        }
+        // mkdirs cria o que faltar e não faz nada se já existir
+        dados.mkdirs();
+        new File("fotos", "animais").mkdirs();
+        new File("fotos", "usuarios").mkdirs();
+
         try {
             if (animaisCSV.createNewFile()) {
-                System.out.println("Arquivo criado em " + animaisCSV.getPath());
-            } else {
-                System.out.println("o arquivo animais já existe");
+                System.out.println("Arquivo criado em " + animaisCSV.getAbsolutePath());
             }
         } catch (IOException ex) {
             System.out.println("Erro em animais: " + ex.getMessage());
         }
+
+        System.out.println("Pasta de execução: " + new File("").getAbsolutePath());
     }
 
     public static void salvar( ArrayList<Animal> listaAnimal, File arquivo) throws IOException {
