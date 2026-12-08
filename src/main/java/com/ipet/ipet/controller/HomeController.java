@@ -32,6 +32,8 @@ public class HomeController implements ComMenuUsuario {
     @FXML
     private Button AbrirPerfil;
 
+
+
     @FXML
     public void pesquisar() {
         carregarLista(CampoPesquisa.getText());

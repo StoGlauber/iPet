@@ -4,6 +4,7 @@ import com.ipet.ipet.excecoes.CampoVazioException;
 import com.ipet.ipet.model.Usuario;
 import com.ipet.ipet.dao.UsuariosDAO;
 import com.ipet.ipet.util.Sessao;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,6 +14,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -25,6 +27,18 @@ public class LoginController {
     private PasswordField campoSenha;
     @FXML
     private Button botaoCadastrar;
+
+
+    @FXML
+    private AnchorPane anchorPane;
+
+    @FXML
+    public void initialize() {
+        Platform.runLater(() -> {
+            Stage stage = (Stage) anchorPane.getScene().getWindow();
+            stage.setResizable(false);
+        });
+    }
 
 
     @FXML
@@ -54,6 +68,7 @@ public class LoginController {
                 Parent root = loader.load();
                 Stage stage = (Stage) campoEmail.getScene().getWindow();
                 stage.setScene(new Scene(root));
+                stage.setResizable(true);
             } else {
                 FXMLLoader loader = new FXMLLoader(
                         getClass().getResource("/com/ipet/ipet/view/tela_inicial.fxml")
@@ -61,6 +76,7 @@ public class LoginController {
                 Parent root = loader.load();
                 Stage stage = (Stage) campoEmail.getScene().getWindow();
                 stage.setScene(new Scene(root));
+                stage.setResizable(true);
             }
         } else {
             Alert alerta = new Alert(Alert.AlertType.ERROR);
