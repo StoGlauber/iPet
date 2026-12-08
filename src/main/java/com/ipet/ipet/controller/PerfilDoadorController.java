@@ -126,6 +126,8 @@ public class PerfilDoadorController implements ComMenuUsuario {
         nomeEResumo.setAlignment(Pos.CENTER_LEFT);
         nomeEResumo.getChildren().addAll(nome, resumo);
         Button botaoRemover = new Button("Remover");
+        botaoRemover.setVisible(animal.estaDisponivel());
+        botaoRemover.setManaged(animal.estaDisponivel());
 
         Label status = new Label(animal.getStatus().toString());
 
